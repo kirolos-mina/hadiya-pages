@@ -484,7 +484,7 @@
           start: ytStart
         },
         events: {
-          onReady: function () { ytReady = true; if (ytWant) ytPlay(); },
+          onReady: function () { ytReady = true; window.__ytPlayer = ytPlayer; if (ytWant) ytPlay(); },
           onStateChange: function (e) {
             if (e.data === 1) { ytSeek(); ytUi(true); }
             else if (e.data === 2) ytUi(false);
