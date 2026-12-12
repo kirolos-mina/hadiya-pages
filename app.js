@@ -6,8 +6,9 @@
   var DEFAULTS = {
     pageTitle: "A little gift",
     codeWord: "12/12",
-    gateHint: "اكتب الباسورد",
-    gateError: "إيه، انت مش فاكره أول يوم كلمتك فيه؟",
+    gateHint: "الجواب دا سر.....",
+    gatePlaceholder: "اكتب الباسورد",
+    gateError: "إيه، إنتي مش فاكرة أول يوم كلمتك؟ 🤨",
     envelopeScript: "A little gift",
     envelopeButton: "Open it",
     letterTitle: "my fav person",
@@ -359,6 +360,8 @@
 
     setText("envScript", c.envelopeScript);
     setText("gateHint", c.gateHint);
+    var codeIn = $("codeInput");
+    if (codeIn && c.gatePlaceholder) codeIn.placeholder = c.gatePlaceholder;
     setText("letterTitle", c.letterTitle);
     setText("filmTitle", c.filmTitle);
     setText("filmNote", c.filmNote);

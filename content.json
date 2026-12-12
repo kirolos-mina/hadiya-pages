@@ -1,7 +1,8 @@
 {
   "codeWord": "12/12",
-  "gateHint": "اكتب الباسورد",
-  "gateError": "إيه، انت مش فاكره أول يوم كلمتك فيه؟",
+  "gateHint": "الجواب دا سر.....",
+  "gatePlaceholder": "اكتب الباسورد",
+  "gateError": "إيه، إنتي مش فاكرة أول يوم كلمتك؟ 🤨",
   "pageTitle": "A little gift",
   "envelopeScript": "A little gift",
   "envelopeButton": "Open it",
