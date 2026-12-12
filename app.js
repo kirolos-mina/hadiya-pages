@@ -412,7 +412,9 @@
     buildSky();
     wireDeck();
     loadContent().then(function (c) {
-      render(c);
+      try { render(c); } catch (err) {
+        document.documentElement.setAttribute("data-render-error", String(err && err.message || err));
+      }
       wireEnvelope();
       // زرار الأغنية بقى تشغيل/إيقاف (اتظبط في wirePlayer)
       var again = $("again");
