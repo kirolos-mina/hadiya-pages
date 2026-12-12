@@ -66,5 +66,7 @@
   "credit": "♪ الليلة · محمود العسيلي",
   "counterFormat": "{n} / {total}",
   "nameSongNow": "الأغنية شغالة دلوقتي 😍",
-  "lockDate": ""
+  "lockDate": "",
+  "counterSince": "2026-01-31",
+  "daysLine": "بقالنا {n} يوم"
 }

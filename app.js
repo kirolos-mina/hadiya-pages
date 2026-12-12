@@ -14,6 +14,8 @@
     nameTitle: "Dodo",
     nameSongNow: "الأغنية شغالة دلوقتي 😍",
     lockDate: "",
+    counterSince: "2026-01-31",
+    daysLine: "بقالنا {n} يوم",
     letterTop: "Happy message",
     letterTitle: "my fav person",
     letterBody: "دي أول سطر في الرسالة.\nغيّر الكلام من ملف content.json.",
@@ -387,10 +389,30 @@
     }
   }
 
+  function daysSince(iso) {
+    if (!iso) return null;
+    var p = String(iso).split("-");
+    if (p.length !== 3) return null;
+    var start = Date.UTC(+p[0], +p[1] - 1, +p[2]);
+    var now = new Date();
+    var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var n = Math.round((today - start) / 86400000);
+    return n < 0 ? null : n;
+  }
+
+  function renderDays() {
+    var el = $("daysTogether");
+    if (!el) return;
+    var n = daysSince(daysSinceIso);
+    if (n === null) { el.textContent = ""; return; }
+    el.textContent = (daysLineTpl || "بقالنا {n} يوم").replace("{n}", String(n));
+  }
+
   function startClock(fixedDate) {
     renderClock(fixedDate);
+    renderDays();
     window.clearInterval(clockTimer);
-    clockTimer = window.setInterval(function () { renderClock(fixedDate); }, 20000);
+    clockTimer = window.setInterval(function () { renderClock(fixedDate); renderDays(); }, 20000);
   }
 
   /* ---------- الرسم ---------- */
@@ -404,6 +426,8 @@
     if (codeIn && c.gatePlaceholder) codeIn.placeholder = c.gatePlaceholder;
     setText("nameTitle", c.nameTitle);
     setText("nameSongNow", c.nameSongNow);
+    daysSinceIso = c.counterSince || daysSinceIso;
+    daysLineTpl = c.daysLine || daysLineTpl;
     startClock(c.lockDate);
     setText("letterTop", c.letterTop);
     setText("letterTitle", c.letterTitle);
@@ -468,6 +492,7 @@
   /* ---------- الأغنية (يوتيوب) ---------- */
   var ytPlayer = null, ytReady = false, ytWant = false;
   var clockTimer = null, songCardTimer = null;
+  var daysSinceIso = "2026-01-31", daysLineTpl = "بقالنا {n} يوم";
   var ytId = "mklHocHtsT8", ytPlayLbl = "Play the song", ytPauseLbl = "Pause the song";
   var ytStart = 187, ytSeeked = false;
 

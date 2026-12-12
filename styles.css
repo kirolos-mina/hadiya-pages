@@ -551,6 +551,11 @@ html.locked .deck{visibility:hidden}
   font-size:clamp(16px,4.5vw,18px);letter-spacing:.03em;
   color:rgba(236,208,158,.8);
 }
+.days-line{
+  margin:2px 0 0;font-family:var(--font-body);font-weight:300;
+  font-size:13px;letter-spacing:.02em;
+  color:rgba(236,208,158,.62);
+}
 @media (prefers-reduced-motion: reduce){
   .lock-clock{opacity:1;transform:none}
 }
