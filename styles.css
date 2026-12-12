@@ -379,3 +379,30 @@ body{
   .seal,.disc,.eq i,.flake{animation:none !important}
   .page > *{transition:none}
 }
+/* ---------- 5. خانة الكومنت ---------- */
+.note-form{
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  width:min(88vw,344px);
+}
+.note-box{
+  width:100%;min-height:132px;resize:none;
+  font-family:var(--font-body);font-size:14.5px;line-height:1.85;font-weight:300;
+  color:var(--cream);
+  background:rgba(20,4,10,.45);
+  border:1px solid rgba(230,199,147,.32);
+  border-radius:12px;
+  padding:13px 15px;
+  outline:none;
+  transition:border-color .3s ease, box-shadow .3s ease;
+}
+.note-box::placeholder{color:rgba(230,199,147,.38)}
+.note-box:focus{
+  border-color:rgba(230,199,147,.68);
+  box-shadow:0 0 0 3px rgba(230,199,147,.08);
+}
+.pill[disabled]{opacity:.38;pointer-events:none;box-shadow:none}
+.note-hint{
+  margin:0;font-family:var(--font-body);font-weight:300;font-size:12px;
+  color:rgba(230,199,147,.55);opacity:0;transition:opacity .35s ease;
+}
+.note-hint.show{opacity:1}

@@ -12,14 +12,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
 <div class="sky" id="sky" aria-hidden="true"></div>
 
 <header class="hud">
-  <div class="dots" id="dots" role="tablist" aria-label="الصفحات"></div>
+  <div class="dots" id="dots" role="tablist" aria-label="Pages"></div>
   <p class="counter" id="counter">1 / 5</p>
 </header>
 
@@ -33,12 +33,12 @@
         <div class="env-sheet" aria-hidden="true"></div>
         <div class="env-front"></div>
         <div class="env-flap"></div>
-        <button class="seal" id="seal" type="button" aria-label="افتح الظرف">
+        <button class="seal" id="seal" type="button" aria-label="Open the envelope">
           <span class="seal-inner"></span>
         </button>
       </div>
-      <p class="env-script" id="envScript">هدية صغيرة</p>
-      <button class="pill" id="openBtn" type="button">افتحها</button>
+      <p class="env-script" id="envScript" lang="en">A little gift</p>
+      <button class="pill" id="openBtn" type="button" lang="en">Open it</button>
     </div>
   </section>
 
@@ -54,30 +54,42 @@
 
   <!-- ============ 3. الفيلم ============ -->
   <section class="page page-film" id="page3">
-    <h2 class="page-title" id="filmTitle">لحظات</h2>
+    <h2 class="page-title" id="filmTitle" lang="en">Moments</h2>
     <div class="film">
       <div class="film-holes top" aria-hidden="true"></div>
       <div class="film-track" id="filmTrack"></div>
       <div class="film-holes bottom" aria-hidden="true"></div>
     </div>
-    <p class="page-note" id="filmNote">اسحب على جنب تشوف الباقي</p>
-    <button class="pill" id="songBtn" type="button">اسمع أغنيتنا</button>
+    <p class="page-note" id="filmNote" lang="en">Swipe to see the rest</p>
+    <button class="pill" id="songBtn" type="button" lang="en">Listen to our song</button>
   </section>
 
   <!-- ============ 4. الأغنية ============ -->
   <section class="page page-song" id="page4">
-    <h2 class="page-title" id="songTitle">أغنيتنا</h2>
-    <button class="disc" id="disc" type="button" aria-label="تشغيل الأغنية" aria-pressed="false">
+    <h2 class="page-title" id="songTitle" lang="en">Our song</h2>
+    <button class="disc" id="disc" type="button" aria-label="Play the song" aria-pressed="false">
       <span class="grooves" aria-hidden="true"></span>
       <span class="disc-label" aria-hidden="true"><i>♪</i></span>
     </button>
     <p class="song-name" id="songName">Silent Night</p>
     <p class="song-artist" id="songArtist">Kevin MacLeod</p>
-    <p class="page-note" id="songHint">اضغط على الأسطوانة</p>
+    <p class="page-note" id="songHint" lang="en">Tap the record</p>
   </section>
 
-  <!-- ============ 5. الطريق ============ -->
-  <section class="page page-map" id="page5">
+  <!-- ============ 5. خانة الكومنت ============ -->
+  <section class="page page-note" id="page5">
+    <h2 class="page-title" id="noteTitle" lang="en">Write back</h2>
+    <p class="page-note" id="noteSub" lang="en">Tell me what you think</p>
+    <form class="note-form" id="noteForm" novalidate>
+      <textarea id="noteBox" class="note-box" rows="5" dir="auto" maxlength="800"
+                lang="en" placeholder="Write anything…"></textarea>
+      <button class="pill" id="sendNote" type="submit" lang="en" disabled>Send on WhatsApp</button>
+      <p class="note-hint" id="noteHint" lang="en">Write something first</p>
+    </form>
+  </section>
+
+  <!-- ============ 6. الطريق ============ -->
+  <section class="page page-map" id="page6">
     <svg class="map" viewBox="0 0 300 430" aria-hidden="true">
       <defs>
         <linearGradient id="roadFill" x1="0" y1="1" x2="0" y2="0">
@@ -104,27 +116,27 @@
       </g>
     </svg>
     <p class="map-line" id="mapLine">مش معاكي خريطة؟ لأني كل شوية بتوه في عينيكي.</p>
-    <button class="pill ghost" id="again" type="button">من الأول</button>
+    <button class="pill ghost" id="again" type="button" lang="en">Start over</button>
     <p class="credit" id="credit"></p>
   </section>
 
 </main>
 
-<nav class="nav" aria-label="تنقل">
-  <button class="arrow" id="prev" type="button" aria-label="السابق">
+<nav class="nav" aria-label="Pages">
+  <button class="arrow" id="prev" type="button" aria-label="Previous page">
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
-  <button class="arrow" id="next" type="button" aria-label="التالي">
+  <button class="arrow" id="next" type="button" aria-label="Next page">
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
 </nav>
 
-<button class="round" id="musicBtn" type="button" aria-label="تشغيل الموسيقى" aria-pressed="false">
+<button class="round" id="musicBtn" type="button" aria-label="Play music" aria-pressed="false">
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 </button>
 
 <audio id="bgm" loop preload="auto" playsinline></audio>
 
-<script src="app.js?v=1"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

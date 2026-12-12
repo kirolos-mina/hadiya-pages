@@ -4,28 +4,36 @@
 
   /* ---------- القيم الافتراضية لو content.json ناقص أو مش موجود ---------- */
   var DEFAULTS = {
-    pageTitle: "هدية",
-    envelopeScript: "هدية صغيرة",
-    envelopeButton: "افتحها",
+    pageTitle: "A little gift",
+    envelopeScript: "A little gift",
+    envelopeButton: "Open it",
     letterTitle: "my fav person",
     letterBody: "دي أول سطر في الرسالة.\nغيّر الكلام من ملف content.json.",
-    filmTitle: "لحظات",
-    filmNote: "اسحب على جنب تشوف الباقي",
-    filmButton: "اسمع أغنيتنا",
+    filmTitle: "Moments",
+    filmNote: "Swipe to see the rest",
+    filmButton: "Listen to our song",
     photos: [],
-    songTitle: "أغنيتنا",
+    songTitle: "Our song",
     songName: "Silent Night",
     songArtist: "Kevin MacLeod",
-    songHint: "اضغط على الأسطوانة",
+    songHint: "Tap the record",
     music: "music-christmas.mp3",
     mapLine: "مش معاكي خريطة؟ لأني كل شوية بتوه في عينيكي.",
-    againLabel: "من الأول",
+    noteTitle: "Write back",
+    noteSub: "Tell me what you think",
+    notePlaceholder: "Write anything…",
+    noteButton: "Send on WhatsApp",
+    noteEmptyHint: "Write something first",
+    contactPhone: "201036186961",
+    againLabel: "Start over",
+    counterFormat: "{n} / {total}",
     credit: ""
   };
 
   var $ = function (id) { return document.getElementById(id); };
   var deck, dotsEl, counterEl, prevBtn, nextBtn, audio, musicBtn, disc;
-  var pageCount = 0, current = 0, ticking = false;
+  var pageCount = 0, current = 0, ticking = false, counterFormat = "{n} / {total}";
+  var contactPhone = "201036186961";
 
   function setText(id, value) {
     var el = $(id);
@@ -80,7 +88,7 @@
     if (musicBtn) {
       musicBtn.classList.toggle("playing", playing);
       musicBtn.setAttribute("aria-pressed", playing ? "true" : "false");
-      musicBtn.setAttribute("aria-label", playing ? "إيقاف الموسيقى" : "تشغيل الموسيقى");
+      musicBtn.setAttribute("aria-label", playing ? "Pause music" : "Play music");
     }
     if (disc) {
       disc.classList.toggle("playing", playing);
@@ -133,7 +141,10 @@
     current = index;
     var all = pages();
     all.forEach(function (p, i) { p.classList.toggle("active", i === index); });
-    if (counterEl) counterEl.textContent = (index + 1) + " / " + all.length;
+    if (counterEl) {
+      var fmt = counterFormat || "{n} / {total}";
+      counterEl.textContent = fmt.replace("{n}", index + 1).replace("{total}", all.length);
+    }
     if (dotsEl) {
       Array.prototype.forEach.call(dotsEl.children, function (d, i) {
         d.classList.toggle("on", i === index);
@@ -163,7 +174,7 @@
       b.type = "button";
       b.className = "dot";
       b.setAttribute("role", "tab");
-      b.setAttribute("aria-label", "صفحة " + (i + 1));
+      b.setAttribute("aria-label", "Page " + (i + 1));
       b.addEventListener("click", (function (n) {
         return function () { goTo(n); };
       })(i));
@@ -238,9 +249,39 @@
     });
   }
 
+  /* ---------- خانة الكومنت ---------- */
+  function waUrl(text) {
+    var phone = String(contactPhone || "").replace(/[^0-9]/g, "");
+    return "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
+  }
+
+  function wireNote() {
+    var box = $("noteBox");
+    var form = $("noteForm");
+    var send = $("sendNote");
+    var hint = $("noteHint");
+    if (!box || !form || !send) return;
+
+    function sync() {
+      var empty = box.value.trim() === "";
+      send.disabled = empty;
+      if (hint) hint.classList.toggle("show", empty && box.value.length > 0);
+    }
+
+    box.addEventListener("input", sync);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = box.value.trim();
+      if (!text) { sync(); return; }
+      window.open(waUrl(text), "_blank", "noopener");
+    });
+    sync();
+  }
+
   /* ---------- الرسم ---------- */
   function render(c) {
     document.title = c.pageTitle || document.title;
+    counterFormat = c.counterFormat || DEFAULTS.counterFormat;
 
     setText("envScript", c.envelopeScript);
     setText("letterTitle", c.letterTitle);
@@ -250,6 +291,9 @@
     setText("songName", c.songName);
     setText("songArtist", c.songArtist);
     setText("songHint", c.songHint);
+    setText("noteTitle", c.noteTitle);
+    setText("noteSub", c.noteSub);
+    setText("noteHint", c.noteEmptyHint);
     setText("mapLine", c.mapLine);
     setText("credit", c.credit || "");
 
@@ -259,6 +303,13 @@
     if (songBtn) songBtn.textContent = c.filmButton || DEFAULTS.filmButton;
     var again = $("again");
     if (again) again.textContent = c.againLabel || DEFAULTS.againLabel;
+
+    var send = $("sendNote");
+    if (send) send.textContent = c.noteButton || DEFAULTS.noteButton;
+    var box = $("noteBox");
+    if (box) box.placeholder = c.notePlaceholder || DEFAULTS.notePlaceholder;
+
+    contactPhone = c.contactPhone || DEFAULTS.contactPhone;
 
     var body = $("letterBody");
     if (body) {
@@ -285,6 +336,7 @@
       if (songBtn) songBtn.addEventListener("click", function () { goTo(3); });
       var again = $("again");
       if (again) again.addEventListener("click", function () { goTo(0); });
+      wireNote();
     });
   }
 
