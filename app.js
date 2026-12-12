@@ -13,6 +13,7 @@
     envelopeButton: "Open it",
     nameTitle: "Dodo",
     nameSongNow: "الأغنية شغالة دلوقتي 😍",
+    lockDate: "",
     letterTop: "Happy message",
     letterTitle: "my fav person",
     letterBody: "دي أول سطر في الرسالة.\nغيّر الكلام من ملف content.json.",
@@ -367,6 +368,28 @@
     sync();
   }
 
+  /* ---------- الساعة والتاريخ فوق الاسم ---------- */
+  function renderClock(fixedDate) {
+    var t = $("lockTime"), d = $("lockDate");
+    if (!t && !d) return;
+    var now = new Date();
+    if (t) {
+      var time = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", hour12: true }).format(now);
+      t.textContent = time.replace(/\s?[AP]M$/i, "");
+    }
+    if (d) {
+      d.textContent = (fixedDate && String(fixedDate).trim())
+        ? String(fixedDate).trim()
+        : new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(now);
+    }
+  }
+
+  function startClock(fixedDate) {
+    renderClock(fixedDate);
+    window.clearInterval(clockTimer);
+    clockTimer = window.setInterval(function () { renderClock(fixedDate); }, 20000);
+  }
+
   /* ---------- الرسم ---------- */
   function render(c) {
     document.title = c.pageTitle || document.title;
@@ -378,6 +401,7 @@
     if (codeIn && c.gatePlaceholder) codeIn.placeholder = c.gatePlaceholder;
     setText("nameTitle", c.nameTitle);
     setText("nameSongNow", c.nameSongNow);
+    startClock(c.lockDate);
     setText("letterTop", c.letterTop);
     setText("letterTitle", c.letterTitle);
     setText("filmTitle", c.filmTitle);
@@ -440,6 +464,7 @@
 
   /* ---------- الأغنية (يوتيوب) ---------- */
   var ytPlayer = null, ytReady = false, ytWant = false;
+  var clockTimer = null;
   var ytId = "mklHocHtsT8", ytPlayLbl = "Play the song", ytPauseLbl = "Pause the song";
   var ytStart = 187, ytSeeked = false;
 

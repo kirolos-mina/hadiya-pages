@@ -521,6 +521,26 @@ html.locked .deck{visibility:hidden}
 }
 .page-name.active .dodo-rule{animation:dodoRule 1s ease .55s forwards}
 @keyframes dodoRule{to{width:min(190px,58vw)}}
+.lock-clock{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  margin-bottom:clamp(2px,1vh,8px);
+  opacity:0;transform:translateY(10px);
+}
+.page-name.active .lock-clock{animation:dodoIn 1.1s cubic-bezier(.18,.85,.24,1) forwards}
+.lock-time{
+  margin:0;font-family:var(--font-latin);font-weight:300;
+  font-size:clamp(38px,12vw,52px);line-height:1;letter-spacing:.02em;
+  color:#f6dda4;
+  text-shadow:0 0 16px rgba(255,224,168,.45), 0 0 44px rgba(255,186,120,.22);
+}
+.lock-date{
+  margin:0;font-family:var(--font-body);font-weight:300;
+  font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(230,199,147,.62);
+}
+@media (prefers-reduced-motion: reduce){
+  .lock-clock{opacity:1;transform:none}
+}
 .song-now{
   margin:0;display:inline-flex;align-items:center;gap:8px;
   padding:9px 18px;border-radius:14px;
