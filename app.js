@@ -424,6 +424,77 @@
     });
   }
 
+  /* ---------- الأغنية (يوتيوب) ---------- */
+  var ytPlayer = null, ytReady = false, ytWant = false;
+  var ytId = "mklHocHtsT8", ytPlayLbl = "Play the song", ytPauseLbl = "Pause the song";
+
+  function ytUi(playing) {
+    var btn = $("musicBtn"), tg = $("songToggle");
+    if (btn) {
+      btn.classList.toggle("playing", playing);
+      btn.setAttribute("aria-pressed", playing ? "true" : "false");
+      btn.setAttribute("aria-label", playing ? ytPauseLbl : ytPlayLbl);
+      if (playing) btn.classList.remove("nudge");
+    }
+    if (tg) tg.textContent = playing ? ytPauseLbl : ytPlayLbl;
+  }
+
+  function ytPlay() {
+    try { if (ytPlayer && ytReady && ytPlayer.playVideo) ytPlayer.playVideo(); } catch (err) {}
+  }
+
+  function ytToggle() {
+    if (!ytPlayer || !ytReady) { ytWant = true; ytPlay(); return; }
+    var st = -1;
+    try { st = ytPlayer.getPlayerState(); } catch (err) {}
+    if (st === 1) { try { ytPlayer.pauseVideo(); } catch (err) {} }
+    else { ytPlay(); }
+  }
+
+  function ytBoot() {
+    try {
+      if (!ytId || !window.YT || !YT.Player || ytPlayer) return;
+      ytPlayer = new YT.Player("ytPlayer", {
+        videoId: ytId,
+        playerVars: {
+          autoplay: 0, controls: 0, disablekb: 1, modestbranding: 1,
+          rel: 0, playsinline: 1, loop: 1, playlist: ytId, fs: 0, iv_load_policy: 3
+        },
+        events: {
+          onReady: function () { ytReady = true; if (ytWant) ytPlay(); },
+          onStateChange: function (e) {
+            if (e.data === 1) ytUi(true);
+            else if (e.data === 2 || e.data === 0) ytUi(false);
+          }
+        }
+      });
+    } catch (err) { ytReady = false; }
+  }
+
+  window.onYouTubeIframeAPIReady = function () { ytBoot(); };
+
+  function wirePlayer(c) {
+    ytId = c.songVideoId || ytId;
+    ytPlayLbl = c.songPlay || ytPlayLbl;
+    ytPauseLbl = c.songPause || ytPauseLbl;
+    var btn = $("musicBtn"), tg = $("songToggle");
+    if (btn) btn.addEventListener("click", ytToggle);
+    if (tg) tg.addEventListener("click", ytToggle);
+    window.setTimeout(ytBoot, 0);
+  }
+
+  function afterUnlock() {
+    ytWant = true;
+    ytPlay();
+    window.setTimeout(function () {
+      var playing = false;
+      try { playing = ytPlayer && ytReady && ytPlayer.getPlayerState() === 1; } catch (err) {}
+      var btn = $("musicBtn");
+      if (!playing && btn) btn.classList.add("nudge");
+      if (!playing) { ytBoot(); ytPlay(); }
+    }, 2200);
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
   } else {
