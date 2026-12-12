@@ -13,7 +13,7 @@
     envelopeButton: "Open it",
     nameTitle: "Dodo",
     nameSongNow: "الأغنية شغالة دلوقتي 😍",
-    secretLine: "لو وصلتي هنا، يبقى انتِ دودتي بجد ❤",
+    secretLine: "مش عارف أقولك قد إيه بحبك، فعملتلك موقع 😄",
     lockDate: "",
     counterSince: "2026-01-31",
     letterTop: "Happy message",
