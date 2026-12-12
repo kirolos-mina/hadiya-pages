@@ -37,6 +37,7 @@
     noteEndpoint: "https://formsubmit.co/ajax/cb229a550a3c219cfb5852b3ea506148",
     noteSuccess: "وصلتني 🤍",
     noteFail: "Couldn't send that. Try again?",
+    againHint: "دوسي على دودو دوسة طويلة",
     againLabel: "Start over",
     counterFormat: "{n} / {total}",
     credit: ""
@@ -465,6 +466,7 @@
     if (openBtn) openBtn.textContent = c.envelopeButton || DEFAULTS.envelopeButton;
     wirePlayer(c);
     var again = $("again");
+    setText("againHint", c.againHint || DEFAULTS.againHint);
     if (again) again.textContent = c.againLabel || DEFAULTS.againLabel;
 
     var send = $("sendNote");

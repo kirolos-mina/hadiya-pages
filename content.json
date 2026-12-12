@@ -62,6 +62,7 @@
   "noteSuccess": "وصلتني 🤍",
   "noteFail": "Couldn't send that. Try again?",
   "mapLine": "مش معاكي خريطة؟ لأني كل شوية بتوه في عينيكي.",
+  "againHint": "دوسي على دودو دوسة طويلة",
   "againLabel": "Start over",
   "credit": "♪ الليلة · محمود العسيلي",
   "counterFormat": "{n} / {total}",
