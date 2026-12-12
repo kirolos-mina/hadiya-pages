@@ -549,3 +549,27 @@ html.locked .hud{visibility:hidden}
 }
 .nav-next:active{transform:scale(.97)}
 .nav-next[disabled]{opacity:0;pointer-events:none}
+
+/* ---------- الرسالة بتطلع من الظرف في نفس الصفحة ---------- */
+.page-env{position:relative}
+.letter-block{
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%) scale(.42);
+  opacity:0;pointer-events:none;z-index:6;
+  width:min(90vw,346px);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  transition:transform .95s cubic-bezier(.18,.85,.24,1), opacity .7s ease;
+  will-change:transform,opacity;
+}
+.page-env.open .letter-block{
+  transform:translate(-50%,-50%) scale(1);
+  opacity:1;pointer-events:auto;
+}
+.page-env.open .env-wrap{
+  opacity:0;transform:scale(.9);pointer-events:none;
+  transition:opacity .5s ease .3s, transform .6s ease .3s;
+}
+@media (prefers-reduced-motion: reduce){
+  .letter-block{transition:opacity .3s ease}
+  .page-env.open .letter-block{transform:translate(-50%,-50%) scale(1)}
+}

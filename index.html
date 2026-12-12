@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Cairo:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=15">
+<link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
 
@@ -28,7 +28,7 @@
     <label class="gate-hint" for="codeInput" id="gateHint">الجواب دا سر.....</label>
     <div class="gate-row">
       <input id="codeInput" name="code" type="text" inputmode="text" dir="ltr"
-             placeholder="اكتب الباسورد" aria-label="Code" spellcheck="false">
+             placeholder="Type the password" aria-label="Code" spellcheck="false">
       <button class="gate-go" type="submit" aria-label="Enter">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
@@ -65,10 +65,7 @@
       <p class="env-script" id="envScript" lang="en">A little gift</p>
       <button class="pill" id="openBtn" type="button" lang="en">Open it</button>
     </div>
-  </section>
-
-  <!-- ============ 2. الجواب ============ -->
-  <section class="page page-letter" id="page2">
+    <div class="letter-block" id="letterBlock">
     <p class="letter-top" id="letterTop" dir="ltr">Happy message</p>
     <article class="parchment">
       <span class="wax" aria-hidden="true"></span>
@@ -76,7 +73,10 @@
       <div class="letter-body" id="letterBody"></div>
       <span class="parchment-orn" aria-hidden="true">❦</span>
     </article>
+    </div>
   </section>
+
+  
 
   <!-- ============ 3. الفيلم ============ -->
   <section class="page page-film" id="page3">
@@ -145,7 +145,7 @@
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 </button>
 
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 <div class="yt-host" id="ytHost" aria-hidden="true"><div id="ytPlayer"></div></div>
 <script src="https://www.youtube.com/iframe_api"></script>
 </body>

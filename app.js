@@ -7,7 +7,7 @@
     pageTitle: "A little gift",
     codeWord: "31/1/2026",
     gateHint: "الجواب دا سر.....",
-    gatePlaceholder: "اكتب الباسورد",
+    gatePlaceholder: "Type the password",
     gateError: "إيه، إنتي مش فاكرة أول يوم كلمتك؟ 🤨",
     envelopeScript: "A little gift",
     envelopeButton: "Open it",
@@ -217,18 +217,13 @@
     var openBtn = $("openBtn");
     if (!env) return;
 
-    function letterIndex() {
-      var all = pages();
-      for (var i = 0; i < all.length; i++) {
-        if (all[i].id === "page2") return i;
-      }
-      return Math.min(current + 1, all.length - 1);
-    }
-
     function open() {
       if (env.classList.contains("open")) return;
       env.classList.add("open");
-      window.setTimeout(function () { goTo(letterIndex()); }, 900);
+      var page = document.getElementById("page1");
+      if (page) page.classList.add("open");
+      var block = $("letterBlock");
+      if (block) block.removeAttribute("aria-hidden");
     }
 
     if (seal) seal.addEventListener("click", function (e) { e.stopPropagation(); open(); });
