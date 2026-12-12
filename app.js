@@ -464,7 +464,7 @@
 
   /* ---------- الأغنية (يوتيوب) ---------- */
   var ytPlayer = null, ytReady = false, ytWant = false;
-  var clockTimer = null;
+  var clockTimer = null, songCardTimer = null;
   var ytId = "mklHocHtsT8", ytPlayLbl = "Play the song", ytPauseLbl = "Pause the song";
   var ytStart = 187, ytSeeked = false;
 
@@ -477,7 +477,6 @@
       if (playing) btn.classList.remove("nudge");
     }
     if (tg) tg.textContent = playing ? ytPauseLbl : ytPlayLbl;
-    if (document.body) document.body.classList.toggle("song-on", !!playing);
   }
 
   function ytSeek() {
@@ -541,9 +540,19 @@
     window.setTimeout(ytBoot, 0);
   }
 
+  function showSongCard() {
+    var card = $("nameSongNow");
+    if (!card) return;
+    card.classList.add("show");
+    try { if (navigator.vibrate) navigator.vibrate([18, 45, 18]); } catch (err) {}
+    window.clearTimeout(songCardTimer);
+    songCardTimer = window.setTimeout(function () { card.classList.remove("show"); }, 2000);
+  }
+
   function afterUnlock() {
     ytWant = true;
     ytPlay();
+    showSongCard();
     window.setTimeout(function () {
       var playing = false;
       try { playing = ytPlayer && ytReady && ytPlayer.getPlayerState() === 1; } catch (err) {}

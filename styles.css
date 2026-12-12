@@ -548,12 +548,24 @@ html.locked .deck{visibility:hidden}
   background:linear-gradient(180deg,#f7e6bf,#e0c491);
   border:1px solid rgba(255,255,255,.28);
   box-shadow:0 10px 22px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.55);
-  opacity:0;transform:translateY(8px) scale(.97);pointer-events:none;
-  transition:opacity .6s ease, transform .6s ease;
+  opacity:0;visibility:hidden;transform:translateY(8px) scale(.96);pointer-events:none;
+  transition:opacity .32s ease, transform .32s ease, visibility 0s linear .32s;
 }
-body.song-on .song-now{opacity:1;transform:translateY(0) scale(1)}
+.song-now.show{
+  opacity:1;visibility:visible;transform:none;
+  transition:opacity .3s ease, transform .3s ease, visibility 0s;
+  animation:cardShake .55s ease .05s 1 both;
+}
+@keyframes cardShake{
+  0%,100%{transform:translateX(0) rotate(0)}
+  20%{transform:translateX(-3px) rotate(-.7deg)}
+  40%{transform:translateX(3px) rotate(.7deg)}
+  60%{transform:translateX(-2px) rotate(-.45deg)}
+  80%{transform:translateX(2px) rotate(.45deg)}
+}
 @media (prefers-reduced-motion: reduce){
   .song-now{transition:none}
+  .song-now.show{animation:none}
   .dodo{opacity:1;transform:none}
   .dodo-rule{width:min(190px,58vw)}
   .page-name.active .dodo,.page-name.active .dodo-rule{animation:none}
