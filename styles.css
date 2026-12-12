@@ -475,7 +475,8 @@ html.locked .deck{visibility:hidden}
 }
 .gate-enter{
   align-self:center;cursor:pointer;
-  font-family:var(--font-latin);font-size:13.5px;letter-spacing:.14em;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--font-latin);font-size:13.5px;
   text-transform:uppercase;
   padding:10px 34px;border-radius:999px;
   border:1px solid rgba(230,199,147,.45);
@@ -593,11 +594,15 @@ html.locked .hud{visibility:hidden}
 .nav-next{
   pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;
   min-width:132px;padding:9px 26px;text-align:center;
-  font-size:13px;font-weight:400;letter-spacing:.12em;text-indent:.12em;text-transform:uppercase;
+  font-size:13px;font-weight:400;text-transform:uppercase;
   box-shadow:0 6px 16px rgba(0,0,0,.34), 0 0 12px rgba(255,214,150,.16);
 }
 .nav-next:active{transform:scale(.97)}
 .nav-next[disabled]{opacity:0;pointer-events:none}
+/* النص في نص الزرار بالظبط: الـ letter-spacing بيضيف مسافة بعد آخر حرف،
+   فبنشيلها بـ margin سالب عشان الصندوق يبقى بنفس عرض الحروف نفسها */
+.nav-next .lbl,.gate-enter .lbl{display:inline-block;letter-spacing:.12em;margin-right:-.12em}
+.gate-enter .lbl{letter-spacing:.14em;margin-right:-.14em}
 
 /* ---------- الرسالة بتطلع من الظرف في نفس الصفحة ---------- */
 .page-env{position:relative}

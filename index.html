@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Cairo:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=28">
+<link rel="stylesheet" href="styles.css?v=29">
 </head>
 <body>
 
@@ -30,7 +30,7 @@
       <input id="codeInput" name="code" type="text" inputmode="text" dir="ltr"
              placeholder="Enter password" aria-label="Password" spellcheck="false">
     </div>
-    <button class="gate-enter" id="gateEnter" type="submit" lang="en">Enter</button>
+    <button class="gate-enter" id="gateEnter" type="submit" lang="en"><span class="lbl">Enter</span></button>
     <p class="gate-error" id="gateError" role="alert"></p>
   </form>
 </div>
@@ -142,14 +142,14 @@
 </main>
 
 <nav class="nav" aria-label="Pages">
-  <button class="pill nav-next" id="next" type="button" lang="en">Next</button>
+  <button class="pill nav-next" id="next" type="button" lang="en"><span class="lbl">Next</span></button>
 </nav>
 
 <button class="round" id="musicBtn" type="button" aria-label="Play music" aria-pressed="false">
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 </button>
 
-<script src="app.js?v=28"></script>
+<script src="app.js?v=29"></script>
 <div class="yt-host" id="ytHost" aria-hidden="true"><div id="ytPlayer"></div></div>
 <script src="https://www.youtube.com/iframe_api"></script>
 </body>
