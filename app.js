@@ -6,8 +6,8 @@
   var DEFAULTS = {
     pageTitle: "A little gift",
     codeWord: "12/12",
-    gateHint: "Enter the code",
-    gateError: "Wrong code, try again",
+    gateHint: "اكتب الباسورد",
+    gateError: "إيه، انت مش فاكره أول يوم كلمتك فيه؟",
     envelopeScript: "A little gift",
     envelopeButton: "Open it",
     letterTitle: "my fav person",
@@ -25,9 +25,11 @@
     noteTitle: "Write back",
     noteSub: "Tell me what you think",
     notePlaceholder: "Write anything…",
-    noteButton: "Send on WhatsApp",
+    noteButton: "Send",
     noteEmptyHint: "Write something first",
-    contactPhone: "201036186961",
+    noteEndpoint: "https://formsubmit.co/ajax/ksbuevjsvbss098@gmail.com",
+    noteSuccess: "وصلتني 🤍",
+    noteFail: "مش عارف أبعت دلوقتي — جرّبي تاني",
     againLabel: "Start over",
     counterFormat: "{n} / {total}",
     credit: ""
@@ -36,7 +38,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var deck, dotsEl, counterEl, prevBtn, nextBtn, audio, musicBtn, disc;
   var pageCount = 0, current = 0, ticking = false, counterFormat = "{n} / {total}";
-  var contactPhone = "201036186961";
+  var noteEndpoint = "", noteSuccess = "", noteFail = "";
 
   function setText(id, value) {
     var el = $(id);
@@ -292,17 +294,19 @@
   }
 
   /* ---------- خانة الكومنت ---------- */
-  function waUrl(text) {
-    var phone = String(contactPhone || "").replace(/[^0-9]/g, "");
-    return "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
-  }
-
   function wireNote() {
     var box = $("noteBox");
     var form = $("noteForm");
     var send = $("sendNote");
     var hint = $("noteHint");
+    var status = $("noteStatus");
     if (!box || !form || !send) return;
+
+    function setStatus(msg, isErr) {
+      if (!status) return;
+      status.textContent = msg || "";
+      status.classList.toggle("err", !!isErr);
+    }
 
     function sync() {
       var empty = box.value.trim() === "";
@@ -310,13 +314,41 @@
       if (hint) hint.classList.toggle("show", empty && box.value.length > 0);
     }
 
-    box.addEventListener("input", sync);
+    box.addEventListener("input", function () { setStatus(""); sync(); });
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var text = box.value.trim();
       if (!text) { sync(); return; }
-      window.open(waUrl(text), "_blank", "noopener");
+
+      send.disabled = true;
+      setStatus("بتبعت…", false);
+
+      fetch(noteEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          message: text,
+          _subject: "رسالة من هدية",
+          _template: "table"
+        })
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; });
+      }).then(function (data) {
+        if (data && (data.success === "true" || data.success === true)) {
+          box.value = "";
+          sync();
+          setStatus(noteSuccess, false);
+        } else {
+          send.disabled = false;
+          setStatus(noteFail, true);
+        }
+      }).catch(function () {
+        send.disabled = false;
+        setStatus(noteFail, true);
+      });
     });
+
     sync();
   }
 
@@ -352,7 +384,10 @@
     var box = $("noteBox");
     if (box) box.placeholder = c.notePlaceholder || DEFAULTS.notePlaceholder;
 
-    contactPhone = c.contactPhone || DEFAULTS.contactPhone;
+    noteEndpoint = c.noteEndpoint || DEFAULTS.noteEndpoint;
+    noteSuccess = c.noteSuccess || DEFAULTS.noteSuccess;
+    noteFail = c.noteFail || DEFAULTS.noteFail;
+    setText("noteEmptyHint", c.noteEmptyHint);
 
     var body = $("letterBody");
     if (body) {
