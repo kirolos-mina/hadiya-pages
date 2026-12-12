@@ -44,7 +44,7 @@
   };
 
   var $ = function (id) { return document.getElementById(id); };
-  var deck, dotsEl, counterEl, prevBtn, nextBtn, audio, musicBtn, disc;
+  var deck, dotsEl, counterEl, prevBtn, nextBtn;
   var pageCount = 0, current = 0, ticking = false, counterFormat = "{n} / {total}";
   var noteEndpoint = "", noteSuccess = "", noteFail = "";
 
@@ -94,48 +94,6 @@
       frag.appendChild(s);
     }
     sky.appendChild(frag);
-  }
-
-  /* ---------- الموسيقى ---------- */
-  function setMusicState(playing) {
-    if (musicBtn) {
-      musicBtn.classList.toggle("playing", playing);
-      musicBtn.setAttribute("aria-pressed", playing ? "true" : "false");
-      musicBtn.setAttribute("aria-label", playing ? "Pause music" : "Play music");
-    }
-    if (disc) {
-      disc.classList.toggle("playing", playing);
-      disc.setAttribute("aria-pressed", playing ? "true" : "false");
-    }
-  }
-
-  function playMusic() {
-    if (!audio) return;
-    var p = audio.play();
-    if (p && typeof p.then === "function") {
-      p.then(function () { setMusicState(true); }).catch(function () { setMusicState(false); });
-    } else {
-      setMusicState(true);
-    }
-  }
-
-  function toggleMusic() {
-    if (!audio) return;
-    if (audio.paused) playMusic();
-    else { audio.pause(); setMusicState(false); }
-  }
-
-  function initMusic(src) {
-    audio = $("bgm");
-    musicBtn = $("musicBtn");
-    disc = $("disc");
-    if (!audio || !src) return;
-    audio.src = src;
-    audio.volume = 0.55;
-    audio.addEventListener("play", function () { setMusicState(true); });
-    audio.addEventListener("pause", function () { setMusicState(false); });
-    if (musicBtn) musicBtn.addEventListener("click", toggleMusic);
-    if (disc) disc.addEventListener("click", toggleMusic);
   }
 
   /* ---------- التنقل ---------- */
@@ -490,7 +448,6 @@
     }
 
     buildFilm(c.photos);
-    initMusic(c.music || DEFAULTS.music);
   }
 
   /* ---------- التشغيل ---------- */
@@ -537,23 +494,89 @@
   }
 
   /* ---------- الأغنية (يوتيوب) ---------- */
-  var ytPlayer = null, ytReady = false, ytWant = false;
+  var ytPlayer = null, ytReady = false, ytWant = false, ytFrame = null, ytFailed = false;
   var clockTimer = null, songCardTimer = null;
   var daysSinceIso = "2026-01-31", daysTimer = null;
   var ytId = "mklHocHtsT8", ytPlayLbl = "Play the song", ytPauseLbl = "Pause the song";
-  var ytStart = 187, ytSeeked = false;
+  var ytStart = 187, ytSeeked = false, ytWatch = null;
+
+  function ytUrl(autoplay) {
+    var q = ["enablejsapi=1", "playsinline=1", "controls=0", "rel=0",
+      "modestbranding=1", "iv_load_policy=3", "disablekb=1", "fs=0",
+      "loop=1", "playlist=" + encodeURIComponent(ytId),
+      "start=" + (ytStart || 0), "autoplay=" + (autoplay ? 1 : 0)];
+    if (location.origin && location.origin !== "null") q.push("origin=" + encodeURIComponent(location.origin));
+    return "https://www.youtube.com/embed/" + encodeURIComponent(ytId) + "?" + q.join("&");
+  }
+  function ytWatchUrl() {
+    return "https://www.youtube.com/watch?v=" + encodeURIComponent(ytId) + "&t=" + (ytStart || 0) + "s";
+  }
+
+  /* الفريم بنعمله بإيدينا عشان نحط allow="autoplay" — أندرويد بيرفض التشغيل من غيرها */
+  function ytMakeFrame() {
+    if (ytFrame && ytFrame.parentNode) return ytFrame;
+    var host = $("ytHost");
+    if (!host) return null;
+    var f = document.createElement("iframe");
+    f.id = "ytPlayer";
+    f.title = "song";
+    f.width = "320";
+    f.height = "180";
+    f.setAttribute("frameborder", "0");
+    f.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
+    f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    f.src = ytUrl(false);
+    host.appendChild(f);
+    ytFrame = f;
+    return f;
+  }
+  function ytReload(autoplay) {
+    var f = ytMakeFrame();
+    if (!f) return;
+    try {
+      f.addEventListener("load", function () { ytBoot(); }, { once: true });
+      f.src = ytUrl(autoplay);
+    } catch (err) {}
+  }
+
+  function ytBar(cls, on) {
+    var mb = $("mbar");
+    if (mb) mb.classList.toggle(cls, !!on);
+  }
+  function ytFallback(on) {
+    ytFailed = !!on;
+    ytBar("fallback", on);
+    var a = $("mbAlt");
+    if (a) a.href = ytWatchUrl();
+    var btn = $("musicBtn");
+    if (btn) btn.setAttribute("aria-label", on ? "Open the song on YouTube" : ytPlayLbl);
+  }
+  function ytBusy(on) { ytBar("busy", on); }
+
+  function ytState() {
+    var st = -1;
+    try { if (ytPlayer && ytReady && ytPlayer.getPlayerState) st = ytPlayer.getPlayerState(); } catch (err) {}
+    return st;
+  }
+  function ytTime() {
+    var t = 0;
+    try { if (ytPlayer && ytReady && ytPlayer.getCurrentTime) t = ytPlayer.getCurrentTime() || 0; } catch (err) {}
+    return t;
+  }
+  function ytSound() {
+    try { if (ytPlayer.unMute) ytPlayer.unMute(); if (ytPlayer.setVolume) ytPlayer.setVolume(100); } catch (err) {}
+  }
 
   function ytUi(playing) {
     var btn = $("musicBtn"), tg = $("songToggle");
     if (btn) {
       btn.classList.toggle("playing", playing);
       btn.setAttribute("aria-pressed", playing ? "true" : "false");
-      btn.setAttribute("aria-label", playing ? ytPauseLbl : ytPlayLbl);
-      if (playing) btn.classList.remove("nudge");
+      if (playing) { btn.classList.remove("nudge"); btn.setAttribute("aria-label", ytPauseLbl); }
     }
     if (tg) tg.textContent = playing ? ytPauseLbl : ytPlayLbl;
-    var mb = $("mbar");
-    if (mb) mb.classList.toggle("playing", playing);
+    ytBar("playing", playing);
+    if (playing) { ytBusy(false); if (ytFailed) ytFallback(false); }
   }
 
   function fmt(s) {
@@ -571,16 +594,22 @@
       if (cur) cur.textContent = fmt(t);
       if (tot) tot.textContent = fmt(d);
       if (fill) fill.style.width = (t / d * 100).toFixed(1) + "%";
+      if (ytState() === 1) { ytBusy(false); if (ytFailed) ytFallback(false); }
     } catch (err) {}
   }
-  function ytRestart() {
-    try {
-      if (!ytPlayer || !ytReady) { ytWant = true; return; }
-      ytPlayer.seekTo(ytStart, true);
-      ytSeeked = true;
-      ytPlayer.playVideo();
-      mbTick();
-    } catch (err) {}
+
+  /* لو المشغل مش قادر يشتغل (يوتيوب محجوب/الفيديو مش متاح) نبيّن حالة واضحة + لينك */
+  function ytWatchdog(stage) {
+    window.clearTimeout(ytWatch);
+    var t0 = ytTime(), s = stage || 0;
+    ytWatch = window.setTimeout(function () {
+      var st = ytState(), t1 = ytTime();
+      if (st === 1 && t1 > t0 + 0.3) { ytBusy(false); if (ytFailed) ytFallback(false); return; }
+      if (s < 1) { ytWatchdog(s + 1); return; }
+      ytBusy(false);
+      ytUi(false);
+      ytFallback(true);
+    }, 4000);
   }
 
   function ytSeek() {
@@ -593,42 +622,91 @@
     } catch (err) {}
   }
 
-  function ytPlay() {
-    try {
-      if (!ytPlayer || !ytReady || !ytPlayer.playVideo) return;
-      ytSeek();
-      ytPlayer.playVideo();
-    } catch (err) {}
+  /* كل تشغيل لازم يبدأ جوه دوسة المستخدم: أندرويد بيمنع التشغيل التلقائي */
+  function ytPlayNow() {
+    ytWant = true;
+    if (!ytPlayer) {
+      ytReload(true);
+      ytApiWait();
+    }
+    ytSound();
+    ytSeek();
+    try { if (ytPlayer && ytReady && ytPlayer.playVideo) ytPlayer.playVideo(); } catch (err) {}
+    ytBusy(true);
+    ytWatchdog();
+  }
+
+  function ytApiWait() {
+    var n = 0;
+    (function again() {
+      if (ytPlayer) return;
+      if (window.YT && window.YT.Player) { ytBoot(); return; }
+      if (n++ > 40) { ytFallback(true); return; }
+      window.setTimeout(again, 250);
+    })();
   }
 
   function ytToggle() {
-    if (!ytPlayer || !ytReady) { ytWant = true; ytPlay(); return; }
-    var st = -1;
-    try { st = ytPlayer.getPlayerState(); } catch (err) {}
-    if (st === 1) { try { ytPlayer.pauseVideo(); } catch (err) {} }
-    else { ytPlay(); }
+    if (ytFailed) {
+      try { window.open(ytWatchUrl(), "_blank", "noopener"); } catch (err) {}
+      return;
+    }
+    var st = ytState();
+    if (st === 1 || st === 3) {
+      try { ytPlayer.pauseVideo(); } catch (err) {}
+      ytUi(false);
+      ytBusy(false);
+      return;
+    }
+    ytPlayNow();
+  }
+
+  function ytRestart() {
+    if (ytPlayer && ytReady) {
+      ytSound();
+      try { ytPlayer.seekTo(ytStart, true); } catch (err) {}
+      try { ytPlayer.playVideo(); } catch (err) {}
+      ytSeeked = true;
+      mbTick();
+      ytBusy(true);
+      ytWatchdog();
+      return;
+    }
+    ytPlayNow();
   }
 
   function ytBoot() {
+    if (ytPlayer) return;
+    if (!window.YT || !window.YT.Player) return;
+    var f = ytMakeFrame();
+    if (!f) return;
     try {
-      if (!ytId || !window.YT || !YT.Player || ytPlayer) return;
-      ytPlayer = new YT.Player("ytPlayer", {
-        videoId: ytId,
-        playerVars: {
-          autoplay: 0, controls: 0, disablekb: 1, modestbranding: 1,
-          rel: 0, playsinline: 1, loop: 1, playlist: ytId, fs: 0, iv_load_policy: 3,
-          start: ytStart
-        },
+      ytPlayer = new YT.Player(f, {
         events: {
-          onReady: function () { ytReady = true; window.__ytPlayer = ytPlayer; if (ytWant) ytPlay(); },
+          onReady: function () {
+            ytReady = true;
+            window.__ytPlayer = ytPlayer;
+            try {
+              var fr = ytPlayer.getIframe ? ytPlayer.getIframe() : null;
+              if (fr && !fr.getAttribute("allow")) fr.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
+            } catch (err) {}
+            ytSound();
+            mbTick();
+            if (ytWant) { ytSeek(); try { ytPlayer.playVideo(); } catch (err) {} }
+          },
           onStateChange: function (e) {
-            if (e.data === 1) { ytSeek(); ytUi(true); }
-            else if (e.data === 2) ytUi(false);
-            else if (e.data === 0) { ytUi(false); ytSeeked = false; ytPlay(); }
-          }
+            if (e.data === 1) { ytSeek(); ytUi(true); ytBusy(false); if (ytFailed) ytFallback(false); }
+            else if (e.data === 2) { ytUi(false); ytBusy(false); }
+            else if (e.data === 3) { ytBusy(true); }
+            else if (e.data === 0) {
+              ytUi(false); ytSeeked = false;
+              try { ytPlayer.seekTo(ytStart, true); ytPlayer.playVideo(); } catch (err) {}
+            }
+          },
+          onError: function () { ytBusy(false); ytUi(false); ytFallback(true); }
         }
       });
-    } catch (err) { ytReady = false; }
+    } catch (err) { ytPlayer = null; }
   }
 
   window.onYouTubeIframeAPIReady = function () { ytBoot(); };
@@ -652,6 +730,8 @@
         ytSeeked = true; mbTick();
       } catch (err) {}
     });
+    var alt = $("mbAlt");
+    if (alt) alt.addEventListener("click", function () { ytFallback(false); });
     window.setInterval(mbTick, 500);
     window.setTimeout(ytBoot, 0);
   }
@@ -666,18 +746,15 @@
   }
 
   function afterUnlock() {
-    ytWant = true;
-    ytPlay();
+    ytPlayNow();
     showSongCard();
     window.setTimeout(function () {
-      var playing = false;
-      try { playing = ytPlayer && ytReady && ytPlayer.getPlayerState() === 1; } catch (err) {}
+      var st = ytState();
+      if (st === 1 || st === 3) return;
       var btn = $("musicBtn");
-      if (!playing && btn) btn.classList.add("nudge");
-      if (!playing) { ytBoot(); ytPlay(); }
-    }, 2200);
+      if (btn) btn.classList.add("nudge");
+    }, 2500);
   }
-
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
   } else {
