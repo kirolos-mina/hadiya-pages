@@ -7,7 +7,7 @@
     pageTitle: "A little gift",
     codeWord: "31/1/2026",
     gateHint: "الجواب دا سر.....",
-    gatePlaceholder: "Type the password",
+    gatePlaceholder: "Enter password",
     gateError: "إيه، إنتي مش فاكرة أول يوم كلمتك؟ 🤨",
     envelopeScript: "A little gift",
     envelopeButton: "Open it",
