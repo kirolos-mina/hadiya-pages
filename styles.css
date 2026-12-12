@@ -330,7 +330,7 @@ body{
   line-height:1.95;color:var(--cream);
 }
 .again-hint{
-  margin:0 0 -2px;max-width:300px;
+  margin:0 0 -2px;max-width:330px;
   font-family:var(--font-ar);font-size:clamp(12.5px,3.4vw,13.5px);
   line-height:1.7;color:rgba(230,199,147,.62);
 }

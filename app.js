@@ -37,7 +37,7 @@
     noteEndpoint: "https://formsubmit.co/ajax/cb229a550a3c219cfb5852b3ea506148",
     noteSuccess: "وصلتني 🤍",
     noteFail: "Couldn't send that. Try again?",
-    againHint: "دوسي على دودو دوسة طويلة",
+    againHint: "دوسي على الزرار دا 👇 ودوسي على دودو دوسة طويلة في أول صفحة",
     againLabel: "Start over",
     counterFormat: "{n} / {total}",
     credit: ""
