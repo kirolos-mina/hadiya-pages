@@ -439,7 +439,7 @@
   /* ---------- الأغنية (يوتيوب) ---------- */
   var ytPlayer = null, ytReady = false, ytWant = false;
   var ytId = "mklHocHtsT8", ytPlayLbl = "Play the song", ytPauseLbl = "Pause the song";
-  var ytStart = 60, ytSeeked = false;
+  var ytStart = 187, ytSeeked = false;
 
   function ytUi(playing) {
     var btn = $("musicBtn"), tg = $("songToggle");
