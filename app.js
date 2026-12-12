@@ -552,6 +552,35 @@
       if (playing) btn.classList.remove("nudge");
     }
     if (tg) tg.textContent = playing ? ytPauseLbl : ytPlayLbl;
+    var mb = $("mbar");
+    if (mb) mb.classList.toggle("playing", playing);
+  }
+
+  function fmt(s) {
+    s = Math.max(0, Math.floor(s || 0));
+    return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60);
+  }
+  function mbTick() {
+    try {
+      if (!ytPlayer || !ytReady || !ytPlayer.getDuration) return;
+      var d = ytPlayer.getDuration() - ytStart, t = ytPlayer.getCurrentTime() - ytStart;
+      if (!(d > 0)) return;
+      if (t < 0) t = 0;
+      if (t > d) t = d;
+      var cur = $("mbCur"), tot = $("mbTot"), fill = $("mbFill");
+      if (cur) cur.textContent = fmt(t);
+      if (tot) tot.textContent = fmt(d);
+      if (fill) fill.style.width = (t / d * 100).toFixed(1) + "%";
+    } catch (err) {}
+  }
+  function ytRestart() {
+    try {
+      if (!ytPlayer || !ytReady) { ytWant = true; return; }
+      ytPlayer.seekTo(ytStart, true);
+      ytSeeked = true;
+      ytPlayer.playVideo();
+      mbTick();
+    } catch (err) {}
   }
 
   function ytSeek() {
@@ -612,6 +641,18 @@
     var btn = $("musicBtn"), tg = $("songToggle");
     if (btn) btn.addEventListener("click", ytToggle);
     if (tg) tg.addEventListener("click", ytToggle);
+    var pv = $("mbPrev"), nx = $("mbNext"), tr = $("mbTrack");
+    if (pv) pv.addEventListener("click", ytRestart);
+    if (nx) nx.addEventListener("click", ytRestart);
+    if (tr) tr.addEventListener("click", function (e) {
+      try {
+        var r = tr.getBoundingClientRect(), f = (e.clientX - r.left) / r.width;
+        var d = ytPlayer.getDuration() - ytStart;
+        ytPlayer.seekTo(ytStart + Math.max(0, Math.min(1, f)) * d, true);
+        ytSeeked = true; mbTick();
+      } catch (err) {}
+    });
+    window.setInterval(mbTick, 500);
     window.setTimeout(ytBoot, 0);
   }
 

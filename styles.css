@@ -92,7 +92,7 @@ body{
   scroll-snap-stop:always;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:clamp(14px,2.6vh,22px);
-  padding:calc(64px + env(safe-area-inset-top)) clamp(18px,5.5vw,26px) calc(78px + env(safe-area-inset-bottom));
+  padding:calc(64px + env(safe-area-inset-top)) clamp(18px,5.5vw,26px) calc(128px + env(safe-area-inset-bottom));
   text-align:center;
 }
 .page > *{
@@ -422,6 +422,7 @@ body{
 /* ---------- 0. شاشة الكلمة السرية ---------- */
 html.locked .hud,
 html.locked .nav,
+html.locked .mbar,
 html.locked .round{opacity:0;visibility:hidden}
 .gate{
   position:fixed;inset:0;z-index:60;
@@ -637,12 +638,12 @@ html.locked .deck{visibility:hidden}
 
 /* ---------- مشغل الأغنية (مخفي) ---------- */
 .yt-host{position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
-.round.nudge{animation:nudge 1.6s ease-in-out infinite}
+.mb-play.nudge{animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{
   0%,100%{box-shadow:0 0 0 0 rgba(246,221,164,.0)}
   50%{box-shadow:0 0 0 8px rgba(246,221,164,.18)}
 }
-@media (prefers-reduced-motion: reduce){.round.nudge{animation:none}}
+@media (prefers-reduced-motion: reduce){.mb-play.nudge{animation:none}}
 
 /* الباسورد شاشته لوحدها: نخفي الصفحات وراها */
 html.locked .deck{visibility:hidden}
@@ -651,7 +652,7 @@ html.locked .hud{visibility:hidden}
 /* ---------- زر التقدم الواضح ---------- */
 .nav{
   position:fixed;z-index:22;left:0;right:0;
-  bottom:calc(34px + env(safe-area-inset-bottom));
+  bottom:calc(84px + env(safe-area-inset-bottom));
   display:flex;justify-content:center;pointer-events:none;
 }
 .nav-next{
@@ -698,3 +699,47 @@ html.locked .hud{visibility:hidden}
   color:rgba(246,221,164,.88);
   text-shadow:0 0 12px rgba(255,214,150,.22);
 }
+
+/* ---------- بار الموسيقى ---------- */
+.mbar{
+  position:fixed;z-index:24;left:12px;right:12px;
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  height:58px;display:flex;align-items:center;gap:10px;padding:0 12px 0 10px;
+  border-radius:18px;
+  background:linear-gradient(180deg,rgba(58,12,24,.88),rgba(34,6,15,.92));
+  border:1px solid rgba(230,199,147,.3);
+  box-shadow:0 10px 26px rgba(0,0,0,.45);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  color:var(--gold);
+}
+.mb-disc{
+  flex:0 0 36px;width:36px;height:36px;border-radius:50%;
+  background:radial-gradient(circle,#f3dfb6 0 4px,#1b0409 5px 9px,#3a0c18 10px 100%);
+  border:1px solid rgba(230,199,147,.45);
+  animation:mbspin 6s linear infinite;animation-play-state:paused;
+}
+.mbar.playing .mb-disc{animation-play-state:running}
+@keyframes mbspin{to{transform:rotate(360deg)}}
+.mb-mid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
+.mb-title{
+  font-family:var(--font-ar);font-size:13.5px;line-height:1.2;color:var(--cream);
+  text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.mb-prog{display:flex;align-items:center;gap:6px}
+.mb-t{font-family:var(--font-body);font-size:10px;color:rgba(230,199,147,.7);min-width:26px;font-variant-numeric:tabular-nums}
+.mb-t:last-child{text-align:right}
+.mb-track{flex:1;height:3px;border-radius:3px;background:rgba(230,199,147,.22);overflow:hidden}
+.mb-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e6c793,#f6e2b4);border-radius:3px}
+.mb-ctl{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.mb-btn{width:30px;height:30px;border:0;padding:0;border-radius:50%;background:transparent;color:rgba(230,199,147,.85);display:grid;place-items:center;cursor:pointer}
+.mb-btn:active{transform:scale(.92)}
+.mb-play{
+  width:40px;height:40px;border:0;padding:0;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;color:#2a0711;
+  background:linear-gradient(180deg,#f3dfb6,#dcc08c);
+  box-shadow:0 4px 12px rgba(0,0,0,.4);
+}
+.mb-play .i-pause{display:none}
+.mb-play.playing .i-play{display:none}
+.mb-play.playing .i-pause{display:block}
+@media (prefers-reduced-motion: reduce){.mb-disc{animation:none}}

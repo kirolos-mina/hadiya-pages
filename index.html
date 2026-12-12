@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Cairo:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=40">
+<link rel="stylesheet" href="styles.css?v=41">
 </head>
 <body>
 
@@ -166,11 +166,20 @@
   <button class="pill nav-next" id="next" type="button" lang="en"><span class="lbl">Next</span></button>
 </nav>
 
-<button class="round" id="musicBtn" type="button" aria-label="Play music" aria-pressed="false">
-  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-</button>
+<div class="mbar" id="mbar" dir="ltr">
+  <span class="mb-disc" aria-hidden="true"></span>
+  <div class="mb-mid">
+    <div class="mb-title" id="mbTitle" dir="rtl">الليلة — محمود العسيلي</div>
+    <div class="mb-prog"><span class="mb-t" id="mbCur">0:00</span><div class="mb-track" id="mbTrack"><i id="mbFill"></i></div><span class="mb-t" id="mbTot">0:00</span></div>
+  </div>
+  <div class="mb-ctl">
+    <button class="mb-btn" id="mbPrev" type="button" aria-label="Restart song"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor"/></svg></button>
+    <button class="mb-play" id="musicBtn" type="button" aria-label="Play music" aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" width="18" height="18"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg></button>
+    <button class="mb-btn" id="mbNext" type="button" aria-label="Restart song"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M16 5h2v14h-2zM4 5v14l11-7z" transform="matrix(-1 0 0 1 24 0)" fill="currentColor"/></svg></button>
+  </div>
+</div>
 
-<script src="app.js?v=38"></script>
+<script src="app.js?v=39"></script>
 <div class="yt-host" id="ytHost" aria-hidden="true"><div id="ytPlayer"></div></div>
 <script src="https://www.youtube.com/iframe_api"></script>
 </body>
