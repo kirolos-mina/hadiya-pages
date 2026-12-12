@@ -531,3 +531,7 @@ html.locked .deck{visibility:hidden}
   50%{box-shadow:0 0 0 8px rgba(246,221,164,.18)}
 }
 @media (prefers-reduced-motion: reduce){.round.nudge{animation:none}}
+
+/* الباسورد شاشته لوحدها: نخفي الصفحات وراها */
+html.locked .deck{visibility:hidden}
+html.locked .hud{visibility:hidden}
