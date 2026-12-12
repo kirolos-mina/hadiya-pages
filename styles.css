@@ -547,8 +547,9 @@ html.locked .hud{visibility:hidden}
   display:flex;justify-content:center;pointer-events:none;
 }
 .nav-next{
-  pointer-events:auto;min-width:132px;padding:9px 26px;
-  font-size:13px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;
+  pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;
+  min-width:132px;padding:9px 26px;text-align:center;
+  font-size:13px;font-weight:400;letter-spacing:.12em;text-indent:.12em;text-transform:uppercase;
   box-shadow:0 6px 16px rgba(0,0,0,.34), 0 0 12px rgba(255,214,150,.16);
 }
 .nav-next:active{transform:scale(.97)}
