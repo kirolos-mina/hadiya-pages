@@ -1,0 +1,26 @@
+{
+  "pageTitle": "هدية",
+  "envelopeScript": "هدية صغيرة",
+  "envelopeButton": "افتحها",
+  "letterTitle": "my fav person",
+  "letterBody": "سنة جديدة بتبدأ، وبجد عايز أقولك إني مبسوط إننا سوا وبوجودك دايماً، ونفضل نعيش مع بعض تفاصيل كتير حلوة ونعمل ذكريات أحلى من كل اللي فات ❤️\nيمكن مش عارف السنة دي مخبيالنا إيه، بس عارف إني عايز أعيشها معاكي، وأكون سبب دايماً في ضحكتك، وأفضل دايماً معاكي.\nكل سنة وإنتِ أحلى حاجة حصلتلي، وكل سنة وإنتِ أقرب شخص ليا ❤️\nبحبك أوي، ويارب كل السنوات الجاية نبدأها دايماً واحنا سوا ❤️",
+  "filmTitle": "لحظات",
+  "filmNote": "اسحب على جنب تشوف الباقي",
+  "filmButton": "اسمع أغنيتنا",
+  "photos": [
+    { "src": "photos/p1.jpg", "caption": "" },
+    { "src": "photos/p2.jpg", "caption": "" },
+    { "src": "photos/p3.jpg", "caption": "" },
+    { "src": "photos/p4.jpg", "caption": "" },
+    { "src": "photos/p5.jpg", "caption": "" },
+    { "src": "photos/p6.jpg", "caption": "" }
+  ],
+  "songTitle": "أغنيتنا",
+  "songName": "Silent Night",
+  "songArtist": "Kevin MacLeod",
+  "songHint": "اضغط على الأسطوانة",
+  "music": "music-christmas.mp3",
+  "mapLine": "مش معاكي خريطة؟ لأني كل شوية بتوه في عينيكي.",
+  "againLabel": "من الأول",
+  "credit": "♪ Silent Night · Kevin MacLeod\nincompetech.com · CC BY 3.0"
+}

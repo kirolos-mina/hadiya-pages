@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0711">
+<title>هدية</title>
+<meta name="description" content="هدية صغيرة على شكل صفحات بتتقلب.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="هدية">
+<meta property="og:description" content="في حاجة مستنياك هنا ❤️">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<header class="hud">
+  <div class="dots" id="dots" role="tablist" aria-label="الصفحات"></div>
+  <p class="counter" id="counter">1 / 5</p>
+</header>
+
+<main class="deck" id="deck">
+
+  <!-- ============ 1. الظرف ============ -->
+  <section class="page page-env" id="page1">
+    <div class="env-wrap">
+      <div class="env" id="env">
+        <div class="env-back"></div>
+        <div class="env-sheet" aria-hidden="true"></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <button class="seal" id="seal" type="button" aria-label="افتح الظرف">
+          <span class="seal-inner"></span>
+        </button>
+      </div>
+      <p class="env-script" id="envScript">هدية صغيرة</p>
+      <button class="pill" id="openBtn" type="button">افتحها</button>
+    </div>
+  </section>
+
+  <!-- ============ 2. الجواب ============ -->
+  <section class="page page-letter" id="page2">
+    <article class="parchment">
+      <span class="wax" aria-hidden="true"></span>
+      <h1 class="letter-title" id="letterTitle" dir="ltr">my fav person</h1>
+      <div class="letter-body" id="letterBody"></div>
+      <span class="parchment-orn" aria-hidden="true">❦</span>
+    </article>
+  </section>
+
+  <!-- ============ 3. الفيلم ============ -->
+  <section class="page page-film" id="page3">
+    <h2 class="page-title" id="filmTitle">لحظات</h2>
+    <div class="film">
+      <div class="film-holes top" aria-hidden="true"></div>
+      <div class="film-track" id="filmTrack"></div>
+      <div class="film-holes bottom" aria-hidden="true"></div>
+    </div>
+    <p class="page-note" id="filmNote">اسحب على جنب تشوف الباقي</p>
+    <button class="pill" id="songBtn" type="button">اسمع أغنيتنا</button>
+  </section>
+
+  <!-- ============ 4. الأغنية ============ -->
+  <section class="page page-song" id="page4">
+    <h2 class="page-title" id="songTitle">أغنيتنا</h2>
+    <button class="disc" id="disc" type="button" aria-label="تشغيل الأغنية" aria-pressed="false">
+      <span class="grooves" aria-hidden="true"></span>
+      <span class="disc-label" aria-hidden="true"><i>♪</i></span>
+    </button>
+    <p class="song-name" id="songName">Silent Night</p>
+    <p class="song-artist" id="songArtist">Kevin MacLeod</p>
+    <p class="page-note" id="songHint">اضغط على الأسطوانة</p>
+  </section>
+
+  <!-- ============ 5. الطريق ============ -->
+  <section class="page page-map" id="page5">
+    <svg class="map" viewBox="0 0 300 430" aria-hidden="true">
+      <defs>
+        <linearGradient id="roadFill" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0%" stop-color="#6b4a2c"/>
+          <stop offset="100%" stop-color="#8a6238"/>
+        </linearGradient>
+        <radialGradient id="pinGlow">
+          <stop offset="0%" stop-color="#ffeeb8" stop-opacity=".45"/>
+          <stop offset="100%" stop-color="#ffeeb8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="150" cy="60" r="46" fill="url(#pinGlow)"/>
+      <path d="M60 430 C 150 380, 60 320, 150 270 S 240 190, 150 140 S 110 90, 150 58"
+            fill="none" stroke="rgba(0,0,0,.35)" stroke-width="26" stroke-linecap="round"/>
+      <path d="M60 430 C 150 380, 60 320, 150 270 S 240 190, 150 140 S 110 90, 150 58"
+            fill="none" stroke="url(#roadFill)" stroke-width="22" stroke-linecap="round"/>
+      <path d="M60 430 C 150 380, 60 320, 150 270 S 240 190, 150 140 S 110 90, 150 58"
+            fill="none" stroke="rgba(246,226,180,.75)" stroke-width="2"
+            stroke-dasharray="10 12" stroke-linecap="round"/>
+      <g transform="translate(150 58)">
+        <path d="M0 26 C -13 8 -18 2 -18 -6 A 18 18 0 0 1 18 -6 C 18 2 13 8 0 26 Z"
+              fill="#951f33" stroke="rgba(255,235,200,.5)" stroke-width="1.2"/>
+        <circle cx="0" cy="-6" r="6" fill="#f8e3ae"/>
+      </g>
+    </svg>
+    <p class="map-line" id="mapLine">مش معاكي خريطة؟ لأني كل شوية بتوه في عينيكي.</p>
+    <button class="pill ghost" id="again" type="button">من الأول</button>
+    <p class="credit" id="credit"></p>
+  </section>
+
+</main>
+
+<nav class="nav" aria-label="تنقل">
+  <button class="arrow" id="prev" type="button" aria-label="السابق">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="arrow" id="next" type="button" aria-label="التالي">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</nav>
+
+<button class="round" id="musicBtn" type="button" aria-label="تشغيل الموسيقى" aria-pressed="false">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</button>
+
+<audio id="bgm" loop preload="auto" playsinline></audio>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
