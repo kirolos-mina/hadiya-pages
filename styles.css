@@ -200,7 +200,7 @@ body{
 .parchment{
   position:relative;
   width:min(90vw,346px);
-  max-height:calc(100dvh - 168px);
+  max-height:calc(100dvh - 148px);
   overflow-y:auto;
   padding:clamp(22px,5vw,28px) clamp(18px,4.6vw,24px) clamp(22px,4.6vw,28px);
   border-radius:4px;
@@ -225,15 +225,16 @@ body{
   font-size:15px;color:rgba(255,225,215,.85);
 }
 .letter-title{
-  margin:18px 0 12px;text-align:center;
+  margin:16px 0 10px;text-align:center;
   font-family:var(--font-latin);font-style:italic;font-weight:600;
   font-size:clamp(26px,7vw,32px);color:#7d2231;letter-spacing:.02em;
 }
 .letter-body{
-  font-family:var(--font-ar);font-size:clamp(14.5px,3.8vw,15.5px);
-  line-height:1.88;color:#4a2b2a;text-align:center;
+  font-family:var(--font-ar);font-size:clamp(14px,3.7vw,15px);
+  line-height:1.78;color:#4a2b2a;text-align:center;
 }
-.letter-body p{margin:0 0 9px}
+.letter-body p{margin:0 0 7px}
+.letter-body p:last-child{margin-top:10px}
 .letter-body p:last-child{margin-bottom:0}
 .parchment-orn{
   display:block;text-align:center;margin-top:14px;
