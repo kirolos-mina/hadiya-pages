@@ -332,7 +332,8 @@ body{
 .again-hint{
   margin:0 0 -2px;max-width:330px;
   font-family:var(--font-ar);font-size:clamp(12.5px,3.4vw,13.5px);
-  line-height:1.7;color:rgba(230,199,147,.62);
+  line-height:1.75;color:rgba(230,199,147,.62);
+  white-space:pre-line;
 }
 .credit{
   margin:2px 0 0;min-height:1em;max-width:86%;margin-inline:auto;
