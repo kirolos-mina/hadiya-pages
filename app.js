@@ -12,6 +12,7 @@
     envelopeScript: "A little gift",
     envelopeButton: "Open it",
     nameTitle: "Dodo",
+    nameSongNow: "الأغنية شغالة دلوقتي 😍",
     letterTop: "Happy message",
     letterTitle: "my fav person",
     letterBody: "دي أول سطر في الرسالة.\nغيّر الكلام من ملف content.json.",
@@ -376,6 +377,7 @@
     var codeIn = $("codeInput");
     if (codeIn && c.gatePlaceholder) codeIn.placeholder = c.gatePlaceholder;
     setText("nameTitle", c.nameTitle);
+    setText("nameSongNow", c.nameSongNow);
     setText("letterTop", c.letterTop);
     setText("letterTitle", c.letterTitle);
     setText("filmTitle", c.filmTitle);
@@ -450,6 +452,7 @@
       if (playing) btn.classList.remove("nudge");
     }
     if (tg) tg.textContent = playing ? ytPauseLbl : ytPlayLbl;
+    if (document.body) document.body.classList.toggle("song-on", !!playing);
   }
 
   function ytSeek() {

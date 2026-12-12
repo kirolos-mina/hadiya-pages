@@ -521,7 +521,19 @@ html.locked .deck{visibility:hidden}
 }
 .page-name.active .dodo-rule{animation:dodoRule 1s ease .55s forwards}
 @keyframes dodoRule{to{width:min(190px,58vw)}}
+.song-now{
+  margin:0;display:inline-flex;align-items:center;gap:8px;
+  padding:9px 18px;border-radius:14px;
+  font-family:var(--font-body);font-size:13px;font-weight:500;color:#2a0711;
+  background:linear-gradient(180deg,#f7e6bf,#e0c491);
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 10px 22px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.55);
+  opacity:0;transform:translateY(8px) scale(.97);pointer-events:none;
+  transition:opacity .6s ease, transform .6s ease;
+}
+body.song-on .song-now{opacity:1;transform:translateY(0) scale(1)}
 @media (prefers-reduced-motion: reduce){
+  .song-now{transition:none}
   .dodo{opacity:1;transform:none}
   .dodo-rule{width:min(190px,58vw)}
   .page-name.active .dodo,.page-name.active .dodo-rule{animation:none}
