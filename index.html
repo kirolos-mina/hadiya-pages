@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Cairo:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=30">
+<link rel="stylesheet" href="styles.css?v=31">
 </head>
 <body>
 
@@ -45,8 +45,9 @@
     <!-- ============ 0. اسمها ============ -->
   <section class="page page-name" id="page0">
     <div class="lock-clock" aria-hidden="true">
-      <p class="lock-time" id="lockTime" dir="ltr">2:18</p>
-      <p class="lock-date" id="lockDate" dir="ltr">Saturday, 12 December</p>
+      <p class="lock-time" id="lockTime" dir="ltr"><span id="lockHm">2:18</span><span class="ampm" id="lockAmpm">PM</span></p>
+      <span class="lock-dot" aria-hidden="true"></span>
+      <p class="lock-date" id="lockDate" dir="ltr">Saturday, 12 December 2026</p>
     </div>
     <h1 class="dodo" id="nameTitle" dir="ltr">Dodo</h1>
     <span class="dodo-rule" aria-hidden="true"></span>
@@ -149,7 +150,7 @@
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 </button>
 
-<script src="app.js?v=29"></script>
+<script src="app.js?v=30"></script>
 <div class="yt-host" id="ytHost" aria-hidden="true"><div id="ytPlayer"></div></div>
 <script src="https://www.youtube.com/iframe_api"></script>
 </body>

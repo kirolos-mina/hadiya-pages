@@ -370,17 +370,20 @@
 
   /* ---------- الساعة والتاريخ فوق الاسم ---------- */
   function renderClock(fixedDate) {
-    var t = $("lockTime"), d = $("lockDate");
-    if (!t && !d) return;
+    var hm = $("lockHm"), ap = $("lockAmpm"), d = $("lockDate");
+    if (!hm && !d) return;
     var now = new Date();
-    if (t) {
-      var time = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", hour12: true }).format(now);
-      t.textContent = time.replace(/\s?[AP]M$/i, "");
+    if (hm) {
+      var tp = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", hour12: true }).formatToParts(now);
+      var o = {};
+      for (var i = 0; i < tp.length; i++) o[tp[i].type] = tp[i].value;
+      hm.textContent = (o.hour || "") + ":" + (o.minute || "");
+      if (ap) ap.textContent = o.dayPeriod || "";
     }
     if (d) {
       d.textContent = (fixedDate && String(fixedDate).trim())
         ? String(fixedDate).trim()
-        : new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(now);
+        : new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now).replace(/^(\w+) (\d+) (\w+) (\d+)$/, "$1, $2 $3 $4");
     }
   }
 
