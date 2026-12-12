@@ -551,13 +551,37 @@ html.locked .deck{visibility:hidden}
   font-size:clamp(16px,4.5vw,18px);letter-spacing:.03em;
   color:rgba(236,208,158,.8);
 }
-.days-line{
-  margin:2px 0 0;font-family:var(--font-body);font-weight:300;
-  font-size:13px;letter-spacing:.02em;
-  color:rgba(236,208,158,.62);
-}
 @media (prefers-reduced-motion: reduce){
   .lock-clock{opacity:1;transform:none}
+}
+.tick-clock{
+  display:flex;gap:clamp(7px,2.2vw,12px);direction:ltr;
+  opacity:0;transform:translateY(8px);
+}
+.page-name.active .tick-clock{animation:dodoIn 1s cubic-bezier(.18,.85,.24,1) .25s forwards}
+.tick-unit{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  min-width:clamp(58px,15vw,70px);
+  padding:9px 5px 8px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:linear-gradient(180deg, rgba(230,199,147,.09), rgba(230,199,147,.02));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+.tick-num{
+  font-family:var(--font-latin);font-weight:600;
+  font-size:clamp(21px,6.2vw,27px);line-height:1;
+  color:var(--cream);
+  font-variant-numeric:tabular-nums;
+}
+.tick-lbl{
+  font-family:var(--font-body);font-weight:400;
+  font-size:10px;letter-spacing:0;
+  color:rgba(230,199,147,.75);
+}
+@media (prefers-reduced-motion: reduce){
+  .tick-clock{opacity:1;transform:none}
+  .page-name.active .tick-clock{animation:none}
 }
 .song-now{
   margin:0;display:inline-flex;align-items:center;gap:8px;

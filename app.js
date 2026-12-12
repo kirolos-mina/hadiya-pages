@@ -15,7 +15,6 @@
     nameSongNow: "الأغنية شغالة دلوقتي 😍",
     lockDate: "",
     counterSince: "2026-01-31",
-    daysLine: "بقالنا {n} يوم",
     letterTop: "Happy message",
     letterTitle: "my fav person",
     letterBody: "دي أول سطر في الرسالة.\nغيّر الكلام من ملف content.json.",
@@ -400,19 +399,37 @@
     return n < 0 ? null : n;
   }
 
-  function renderDays() {
-    var el = $("daysTogether");
-    if (!el) return;
-    var n = daysSince(daysSinceIso);
-    if (n === null) { el.textContent = ""; return; }
-    el.textContent = (daysLineTpl || "بقالنا {n} يوم").replace("{n}", String(n));
+  function startDaysClock(iso) {
+    var els = { d: $("cdDays"), h: $("cdHours"), m: $("cdMins"), s: $("cdSecs") };
+    if (!els.d) return;
+    var start = new Date(String(iso || daysSinceIso) + "T00:00:00");
+    if (isNaN(start.getTime())) start = new Date();
+
+    function pad(n, len) {
+      var str = String(n);
+      while (str.length < len) str = "0" + str;
+      return str;
+    }
+
+    function tick() {
+      var diff = Date.now() - start.getTime();
+      if (diff < 0) diff = 0;
+      var total = Math.floor(diff / 1000);
+      els.d.textContent = pad(Math.floor(total / 86400), 3);
+      if (els.h) els.h.textContent = pad(Math.floor((total % 86400) / 3600), 2);
+      if (els.m) els.m.textContent = pad(Math.floor((total % 3600) / 60), 2);
+      if (els.s) els.s.textContent = pad(total % 60, 2);
+    }
+
+    tick();
+    window.clearInterval(daysTimer);
+    daysTimer = window.setInterval(tick, 1000);
   }
 
   function startClock(fixedDate) {
     renderClock(fixedDate);
-    renderDays();
     window.clearInterval(clockTimer);
-    clockTimer = window.setInterval(function () { renderClock(fixedDate); renderDays(); }, 20000);
+    clockTimer = window.setInterval(function () { renderClock(fixedDate); }, 20000);
   }
 
   /* ---------- الرسم ---------- */
@@ -427,8 +444,8 @@
     setText("nameTitle", c.nameTitle);
     setText("nameSongNow", c.nameSongNow);
     daysSinceIso = c.counterSince || daysSinceIso;
-    daysLineTpl = c.daysLine || daysLineTpl;
     startClock(c.lockDate);
+    startDaysClock(daysSinceIso);
     setText("letterTop", c.letterTop);
     setText("letterTitle", c.letterTitle);
     setText("filmTitle", c.filmTitle);
@@ -492,7 +509,7 @@
   /* ---------- الأغنية (يوتيوب) ---------- */
   var ytPlayer = null, ytReady = false, ytWant = false;
   var clockTimer = null, songCardTimer = null;
-  var daysSinceIso = "2026-01-31", daysLineTpl = "بقالنا {n} يوم";
+  var daysSinceIso = "2026-01-31", daysTimer = null;
   var ytId = "mklHocHtsT8", ytPlayLbl = "Play the song", ytPauseLbl = "Pause the song";
   var ytStart = 187, ytSeeked = false;
 
