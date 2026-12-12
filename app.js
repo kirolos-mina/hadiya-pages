@@ -32,7 +32,7 @@
     noteEmptyHint: "Write something first",
     noteEndpoint: "https://formsubmit.co/ajax/cb229a550a3c219cfb5852b3ea506148",
     noteSuccess: "وصلتني 🤍",
-    noteFail: "مش عارف أبعت دلوقتي — جرّبي تاني",
+    noteFail: "Couldn't send that. Try again?",
     againLabel: "Start over",
     counterFormat: "{n} / {total}",
     credit: ""
@@ -322,35 +322,43 @@
 
     box.addEventListener("input", function () { setStatus(""); sync(); });
 
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var text = box.value.trim();
-      if (!text) { sync(); return; }
-
-      send.disabled = true;
-      setStatus("بتبعت…", false);
-
-      fetch(noteEndpoint, {
+    /* إرسال واحد لـ FormSubmit — بيرجع promise بينجح بس لو success */
+    function postOnce(text) {
+      return fetch(noteEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
           message: text,
           _subject: "رسالة من هدية",
           _template: "table"
-        })
+        }),
+        keepalive: true
       }).then(function (r) {
         return r.json().catch(function () { return {}; });
       }).then(function (data) {
-        if (data && (data.success === "true" || data.success === true)) {
-          box.value = "";
-          sync();
-          setStatus(noteSuccess, false);
-        } else {
-          send.disabled = false;
-          setStatus(noteFail, true);
-        }
+        if (data && (data.success === "true" || data.success === true)) return true;
+        throw new Error("send failed");
+      });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = box.value.trim();
+      if (!text) { sync(); return; }
+
+      /* الرد فورًا: رسالة النجاح والخانة بتتفضى قبل ما الإرسال يبدأ */
+      box.value = "";
+      sync();
+      if (document.activeElement === send) send.blur();
+      setStatus(noteSuccess, false);
+
+      /* الإرسال في الخلفية، ومحاولة تانية لو الأولى فشلت */
+      postOnce(text).catch(function () {
+        return postOnce(text);
       }).catch(function () {
-        send.disabled = false;
+        /* فشل مرتين: نرجّع كلامه ونقول له بهدوء */
+        if (box.value.trim() === "") box.value = text;
+        sync();
         setStatus(noteFail, true);
       });
     });

@@ -60,7 +60,7 @@
   "songPause": "Pause the song",
   "noteEndpoint": "https://formsubmit.co/ajax/cb229a550a3c219cfb5852b3ea506148",
   "noteSuccess": "وصلتني 🤍",
-  "noteFail": "مش عارف أبعت دلوقتي — جرّبي تاني",
+  "noteFail": "Couldn't send that. Try again?",
   "mapLine": "مش معاكي خريطة؟ لأني كل شوية بتوه في عينيكي.",
   "againLabel": "Start over",
   "credit": "♪ Silent Night · Kevin MacLeod\nincompetech.com · CC BY 3.0",
