@@ -42,7 +42,7 @@
 
 ## الصور
 
-حط ملفات الصور في فولدر `photos/` وحدّث ليستة `photos` في `content.json`. أحسن مقاس طولي (حوالي ٤٨٠×٦٠٠) عشان الصورة تطلع في الفيلم من غير قص غريب. الصور الحالية صور عامة مؤقتة (رخصة CC0) لحد ما تحط صورك.
+حط ملفات الصور في فولدر `photos/` وحدّث ليستة `photos` في `content.json`. أحسن مقاس طولي (حوالي ٤٨٠×٦٠٠) عشان الصورة تطلع في الفيلم من غير قص غريب. الصور الحالية صوركم: ٨ صور، مقصوصة ٤:٥ ومصغّرة ٤٨٠×٦٠٠.
 
 ## الملفات
 
@@ -52,17 +52,6 @@
 - `content.json` — كل الكلام والصور
 - `photos/` — صور الفيلم
 - `music-christmas.mp3` — «Silent Night» بيانو، Kevin MacLeod (incompetech.com)، رخصة CC BY 3.0
-
-### مصادر الصور (CC0 1.0)
-
-- `photos/p1.jpg` — Ylanite Koppens — stocksnap.io/photo/christmas-tree-ISKYIY7QC9
-- `photos/p2.jpg` — rawpixel.com — rawpixel.com/image/5963612
-- `photos/p3.jpg` — rawpixel.com — rawpixel.com/image/6028974
-- `photos/p4.jpg` — rawpixel.com — rawpixel.com/image/6027379
-- `photos/p5.jpg` — rawpixel.com — rawpixel.com/image/5905072
-- `photos/p6.jpg` — Alina Kakshapati — wordpress.org/photos/photo/25668cbcad
-
-رخصة CC0 معناها إن الصور مجانية للاستخدام والتعديل من غير ذكر مصدر.
 
 ## خانة الكومنت
 
