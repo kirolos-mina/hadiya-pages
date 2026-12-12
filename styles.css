@@ -416,12 +416,10 @@ html.locked .round{opacity:0;visibility:hidden}
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:clamp(20px,4.4vh,32px);
   padding:26px;
-  background:
-    radial-gradient(120% 70% at 50% -10%, var(--bg-soft) 0%, rgba(96,18,42,0) 60%),
-    radial-gradient(90% 60% at 50% 110%, #350815 0%, rgba(53,8,21,0) 70%),
-    linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-deep) 100%);
+  background:transparent;
   transition:opacity .8s ease, visibility .8s;
 }
+html.locked .deck{visibility:hidden}
 .gate.gone{opacity:0;visibility:hidden;pointer-events:none}
 .gate-env{
   position:relative;width:min(52vw,190px);aspect-ratio:1.5/1;
