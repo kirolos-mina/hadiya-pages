@@ -674,7 +674,11 @@ html.locked .hud{visibility:hidden}
   position:absolute;inset:0;display:none;
   flex-direction:column;align-items:center;justify-content:center;
   gap:6px;z-index:6;
+  /* نسيب مكان لأزرار تحت (NEXT + بار الأغنية) عشان مفيش حاجة تتغطى */
+  padding:calc(54px + env(safe-area-inset-top)) 14px calc(152px + env(safe-area-inset-bottom));
 }
+.letter-block .parchment{max-height:100%}
+.letter-block .letter-top{flex:0 0 auto}
 .page-env.open .letter-block{
   display:flex;
   animation:letterIn .95s cubic-bezier(.18,.85,.24,1) both;
