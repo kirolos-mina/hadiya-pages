@@ -200,9 +200,9 @@ body{
 .parchment{
   position:relative;
   width:min(90vw,346px);
-  max-height:calc(100dvh - 190px);
+  max-height:calc(100dvh - 168px);
   overflow-y:auto;
-  padding:clamp(24px,5.4vw,32px) clamp(20px,5vw,26px) clamp(26px,5vw,34px);
+  padding:clamp(22px,5vw,28px) clamp(18px,4.6vw,24px) clamp(22px,4.6vw,28px);
   border-radius:4px;
   background:
     radial-gradient(120% 90% at 50% 0%, #fffdf4 0%, #f7eeda 45%, #efe0c4 100%);
@@ -225,15 +225,15 @@ body{
   font-size:15px;color:rgba(255,225,215,.85);
 }
 .letter-title{
-  margin:22px 0 14px;text-align:center;
+  margin:18px 0 12px;text-align:center;
   font-family:var(--font-latin);font-style:italic;font-weight:600;
   font-size:clamp(26px,7vw,32px);color:#7d2231;letter-spacing:.02em;
 }
 .letter-body{
-  font-family:var(--font-ar);font-size:clamp(15px,4vw,16.5px);
-  line-height:2.05;color:#4a2b2a;text-align:center;
+  font-family:var(--font-ar);font-size:clamp(14.5px,3.8vw,15.5px);
+  line-height:1.88;color:#4a2b2a;text-align:center;
 }
-.letter-body p{margin:0 0 10px}
+.letter-body p{margin:0 0 9px}
 .letter-body p:last-child{margin-bottom:0}
 .parchment-orn{
   display:block;text-align:center;margin-top:14px;
@@ -242,7 +242,7 @@ body{
 
 /* ---------- 3. الفيلم ---------- */
 .film{
-  position:relative;width:min(96vw,380px);
+  position:relative;width:min(88vw,344px);
   background:linear-gradient(180deg,#1a0d0a,#2a1512 40%,#1a0d0a);
   border-radius:4px;
   padding:18px 0;
