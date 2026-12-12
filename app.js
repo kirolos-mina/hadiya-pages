@@ -434,6 +434,7 @@
   /* ---------- الأغنية (يوتيوب) ---------- */
   var ytPlayer = null, ytReady = false, ytWant = false;
   var ytId = "mklHocHtsT8", ytPlayLbl = "Play the song", ytPauseLbl = "Pause the song";
+  var ytStart = 60, ytSeeked = false;
 
   function ytUi(playing) {
     var btn = $("musicBtn"), tg = $("songToggle");
@@ -446,8 +447,22 @@
     if (tg) tg.textContent = playing ? ytPauseLbl : ytPlayLbl;
   }
 
+  function ytSeek() {
+    try {
+      if (!ytPlayer || !ytReady || ytSeeked || !ytStart) return;
+      if (ytPlayer.getCurrentTime() < ytStart) {
+        ytPlayer.seekTo(ytStart, true);
+        ytSeeked = true;
+      } else { ytSeeked = true; }
+    } catch (err) {}
+  }
+
   function ytPlay() {
-    try { if (ytPlayer && ytReady && ytPlayer.playVideo) ytPlayer.playVideo(); } catch (err) {}
+    try {
+      if (!ytPlayer || !ytReady || !ytPlayer.playVideo) return;
+      ytSeek();
+      ytPlayer.playVideo();
+    } catch (err) {}
   }
 
   function ytToggle() {
@@ -465,13 +480,15 @@
         videoId: ytId,
         playerVars: {
           autoplay: 0, controls: 0, disablekb: 1, modestbranding: 1,
-          rel: 0, playsinline: 1, loop: 1, playlist: ytId, fs: 0, iv_load_policy: 3
+          rel: 0, playsinline: 1, loop: 1, playlist: ytId, fs: 0, iv_load_policy: 3,
+          start: ytStart
         },
         events: {
           onReady: function () { ytReady = true; if (ytWant) ytPlay(); },
           onStateChange: function (e) {
-            if (e.data === 1) ytUi(true);
-            else if (e.data === 2 || e.data === 0) ytUi(false);
+            if (e.data === 1) { ytSeek(); ytUi(true); }
+            else if (e.data === 2) ytUi(false);
+            else if (e.data === 0) { ytUi(false); ytSeeked = false; ytPlay(); }
           }
         }
       });
@@ -482,6 +499,7 @@
 
   function wirePlayer(c) {
     ytId = c.songVideoId || ytId;
+    ytStart = (c.songStart != null ? Number(c.songStart) : ytStart) || 0;
     ytPlayLbl = c.songPlay || ytPlayLbl;
     ytPauseLbl = c.songPause || ytPauseLbl;
     var btn = $("musicBtn"), tg = $("songToggle");
