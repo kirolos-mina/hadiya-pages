@@ -494,3 +494,31 @@ html.locked .deck{visibility:hidden}
   text-shadow:0 2px 14px rgba(255,214,150,.22), 0 0 2px rgba(255,235,200,.35);
   padding-inline:12px;
 }
+
+/* ---------- صفحة اسمها ---------- */
+.page-name{gap:clamp(10px,2vh,18px)}
+.dodo{
+  margin:0;font-family:var(--font-script);font-weight:400;
+  font-size:clamp(72px,27vw,116px);line-height:1.05;
+  color:#f6dda4;letter-spacing:.005em;
+  text-shadow:
+    0 0 14px rgba(255,224,168,.55),
+    0 0 40px rgba(255,186,120,.30),
+    0 0 90px rgba(255,150,90,.18),
+    0 3px 0 rgba(96,44,16,.35);
+  opacity:0;transform:translateY(16px) scale(.94);
+}
+.page-name.active .dodo{animation:dodoIn 1.15s cubic-bezier(.18,.85,.24,1) .05s forwards}
+@keyframes dodoIn{to{opacity:1;transform:translateY(0) scale(1)}}
+.dodo-rule{
+  display:block;width:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(246,221,164,.85),transparent);
+  box-shadow:0 0 12px rgba(255,214,150,.45);
+}
+.page-name.active .dodo-rule{animation:dodoRule 1s ease .55s forwards}
+@keyframes dodoRule{to{width:min(190px,58vw)}}
+@media (prefers-reduced-motion: reduce){
+  .dodo{opacity:1;transform:none}
+  .dodo-rule{width:min(190px,58vw)}
+  .page-name.active .dodo,.page-name.active .dodo-rule{animation:none}
+}

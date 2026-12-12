@@ -11,6 +11,7 @@
     gateError: "إيه، إنتي مش فاكرة أول يوم كلمتك؟ 🤨",
     envelopeScript: "A little gift",
     envelopeButton: "Open it",
+    nameTitle: "Dodo",
     letterTop: "Happy message",
     letterTitle: "my fav person",
     letterBody: "دي أول سطر في الرسالة.\nغيّر الكلام من ملف content.json.",
@@ -29,7 +30,7 @@
     notePlaceholder: "Write anything…",
     noteButton: "Send",
     noteEmptyHint: "Write something first",
-    noteEndpoint: "https://formsubmit.co/ajax/ksbuevjsvbss098@gmail.com",
+    noteEndpoint: "https://formsubmit.co/ajax/cb229a550a3c219cfb5852b3ea506148",
     noteSuccess: "وصلتني 🤍",
     noteFail: "مش عارف أبعت دلوقتي — جرّبي تاني",
     againLabel: "Start over",
@@ -363,6 +364,7 @@
     setText("gateHint", c.gateHint);
     var codeIn = $("codeInput");
     if (codeIn && c.gatePlaceholder) codeIn.placeholder = c.gatePlaceholder;
+    setText("nameTitle", c.nameTitle);
     setText("letterTop", c.letterTop);
     setText("letterTitle", c.letterTitle);
     setText("filmTitle", c.filmTitle);
