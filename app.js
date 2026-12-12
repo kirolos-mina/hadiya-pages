@@ -5,6 +5,9 @@
   /* ---------- القيم الافتراضية لو content.json ناقص أو مش موجود ---------- */
   var DEFAULTS = {
     pageTitle: "A little gift",
+    codeWord: "12/12",
+    gateHint: "Enter the code",
+    gateError: "Wrong code, try again",
     envelopeScript: "A little gift",
     envelopeButton: "Open it",
     letterTitle: "my fav person",
@@ -249,6 +252,45 @@
     });
   }
 
+  /* ---------- الكلمة السرية ---------- */
+  function normCode(value) {
+    return String(value == null ? "" : value).replace(/[^0-9a-z\u0600-\u06FF]/gi, "").toLowerCase();
+  }
+
+  function wireGate(c) {
+    var gate = $("gate");
+    var form = $("gateForm");
+    var input = $("codeInput");
+    var error = $("gateError");
+    if (!gate || !form || !input) return;
+
+    var wanted = normCode(c.codeWord || DEFAULTS.codeWord);
+    var root = document.documentElement;
+    root.classList.add("locked");
+    window.setTimeout(function () { input.focus({ preventScroll: true }); }, 350);
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (wanted !== "" && normCode(input.value) === wanted) {
+        error.textContent = "";
+        error.classList.remove("show");
+        gate.classList.add("gone");
+        root.classList.remove("locked");
+      } else {
+        error.textContent = c.gateError || DEFAULTS.gateError;
+        error.classList.add("show");
+        input.classList.remove("shake");
+        void input.offsetWidth;
+        input.classList.add("shake");
+        input.select();
+      }
+    });
+
+    input.addEventListener("input", function () {
+      if (error.classList.contains("show")) error.classList.remove("show");
+    });
+  }
+
   /* ---------- خانة الكومنت ---------- */
   function waUrl(text) {
     var phone = String(contactPhone || "").replace(/[^0-9]/g, "");
@@ -284,6 +326,7 @@
     counterFormat = c.counterFormat || DEFAULTS.counterFormat;
 
     setText("envScript", c.envelopeScript);
+    setText("gateHint", c.gateHint);
     setText("letterTitle", c.letterTitle);
     setText("filmTitle", c.filmTitle);
     setText("filmNote", c.filmNote);
@@ -336,6 +379,7 @@
       if (songBtn) songBtn.addEventListener("click", function () { goTo(3); });
       var again = $("again");
       if (again) again.addEventListener("click", function () { goTo(0); });
+      wireGate(c);
       wireNote();
     });
   }

@@ -12,11 +12,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Cairo:wght@300;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
 <div class="sky" id="sky" aria-hidden="true"></div>
+
+<div class="gate" id="gate">
+  <div class="gate-env" aria-hidden="true">
+    <div class="gate-env-body"></div>
+    <span class="gate-seal"></span>
+  </div>
+
+  <form class="gate-form" id="gateForm" autocomplete="off" novalidate>
+    <label class="gate-hint" for="codeInput" id="gateHint" lang="en">Enter the code</label>
+    <div class="gate-row">
+      <input id="codeInput" name="code" type="text" inputmode="text" dir="ltr"
+             placeholder="••••••" aria-label="Code" spellcheck="false">
+      <button class="gate-go" type="submit" aria-label="Enter">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <p class="gate-error" id="gateError" role="alert" lang="en"></p>
+  </form>
+</div>
 
 <header class="hud">
   <div class="dots" id="dots" role="tablist" aria-label="Pages"></div>
@@ -137,6 +156,6 @@
 
 <audio id="bgm" loop preload="auto" playsinline></audio>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

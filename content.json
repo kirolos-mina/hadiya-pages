@@ -1,4 +1,7 @@
 {
+  "codeWord": "12/12",
+  "gateHint": "Enter the code",
+  "gateError": "Wrong code, try again",
   "pageTitle": "A little gift",
   "envelopeScript": "A little gift",
   "envelopeButton": "Open it",
