@@ -13,6 +13,7 @@
     envelopeButton: "Open it",
     nameTitle: "Dodo",
     nameSongNow: "الأغنية شغالة دلوقتي 😍",
+    secretLine: "لو وصلتي هنا، يبقى انتِ دودتي بجد ❤",
     lockDate: "",
     counterSince: "2026-01-31",
     letterTop: "Happy message",
@@ -443,6 +444,7 @@
     if (codeIn && c.gatePlaceholder) codeIn.placeholder = c.gatePlaceholder;
     setText("nameTitle", c.nameTitle);
     setText("nameSongNow", c.nameSongNow);
+    setText("secretLine", c.secretLine);
     daysSinceIso = c.counterSince || daysSinceIso;
     startClock(c.lockDate);
     startDaysClock(daysSinceIso);
@@ -503,7 +505,33 @@
       if (again) again.addEventListener("click", function () { goTo(0); });
       wireGate(c);
       wireNote();
+      wireSecret();
     });
+  }
+
+  /* ---------- السر: دوس مطوّل على الاسم ---------- */
+  function wireSecret() {
+    var t = $("nameTitle"), line = $("secretLine");
+    if (!t || !line) return;
+    var timer = null, revealed = false;
+
+    function start() {
+      if (revealed) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        revealed = true;
+        line.classList.add("show");
+        try { if (navigator.vibrate) navigator.vibrate([14, 40, 14]); } catch (err) {}
+      }, 600);
+    }
+
+    function cancel() { window.clearTimeout(timer); }
+
+    t.addEventListener("pointerdown", start);
+    t.addEventListener("pointerup", cancel);
+    t.addEventListener("pointercancel", cancel);
+    t.addEventListener("pointerleave", cancel);
+    t.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   }
 
   /* ---------- الأغنية (يوتيوب) ---------- */
