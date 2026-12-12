@@ -11,6 +11,7 @@
     gateError: "إيه، إنتي مش فاكرة أول يوم كلمتك؟ 🤨",
     envelopeScript: "A little gift",
     envelopeButton: "Open it",
+    letterTop: "Happy message",
     letterTitle: "my fav person",
     letterBody: "دي أول سطر في الرسالة.\nغيّر الكلام من ملف content.json.",
     filmTitle: "Moments",
@@ -362,6 +363,7 @@
     setText("gateHint", c.gateHint);
     var codeIn = $("codeInput");
     if (codeIn && c.gatePlaceholder) codeIn.placeholder = c.gatePlaceholder;
+    setText("letterTop", c.letterTop);
     setText("letterTitle", c.letterTitle);
     setText("filmTitle", c.filmTitle);
     setText("filmNote", c.filmNote);
