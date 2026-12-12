@@ -127,7 +127,7 @@ body{
   position:absolute;inset:0;border-radius:6px;
 }
 .env-back{
-  background:linear-gradient(160deg,#f6ecd8,#e6d6b8);
+  background:linear-gradient(160deg,#fdf6e8,#efdfc4);
   box-shadow:inset 0 0 0 1px rgba(120,88,48,.25);
 }
 .env-sheet{
@@ -139,13 +139,13 @@ body{
   z-index:2;
 }
 .env-front{
-  background:linear-gradient(165deg,#f1e3c8,#dcc9a6);
+  background:linear-gradient(165deg,#fcf3df,#e9d9b8);
   clip-path:polygon(0 22%,50% 62%,100% 22%,100% 100%,0 100%);
   border-radius:6px;z-index:3;
   box-shadow:inset 0 0 0 1px rgba(120,88,48,.22);
 }
 .env-flap{
-  background:linear-gradient(180deg,#efdfc2,#d8c29c);
+  background:linear-gradient(180deg,#f9efd9,#e4d1ab);
   clip-path:polygon(0 0,100% 0,50% 58%);
   transform-origin:top center;
   transition:transform .9s cubic-bezier(.4,.1,.2,1);
@@ -339,6 +339,7 @@ body{
 .nav{
   position:fixed;z-index:20;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));
   display:flex;justify-content:space-between;padding:0 16px;
+  direction:ltr;
   pointer-events:none;
 }
 .arrow{
