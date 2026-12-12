@@ -17,6 +17,7 @@
     letterBody: "دي أول سطر في الرسالة.\nغيّر الكلام من ملف content.json.",
     filmTitle: "Moments",
     filmNote: "Swipe to see the rest",
+    filmCaption: "حطيت الصور دي عشان ملناش صور مع بعض 😂",
     filmButton: "Listen to our song",
     photos: [],
     songVideoId: "mklHocHtsT8",
@@ -370,6 +371,7 @@
     setText("letterTop", c.letterTop);
     setText("letterTitle", c.letterTitle);
     setText("filmTitle", c.filmTitle);
+    setText("filmCaption", c.filmCaption);
     setText("filmNote", c.filmNote);
     setText("songTitle", c.songTitle);
     setText("songHint", c.songHint);

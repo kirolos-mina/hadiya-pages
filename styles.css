@@ -572,3 +572,12 @@ html.locked .hud{visibility:hidden}
 @media (prefers-reduced-motion: reduce){
   .page-env.open .letter-block{animation:none;opacity:1;transform:none}
 }
+
+/* ---------- سطر فوق صور الفيلم ---------- */
+.film-caption{
+  margin:0;max-width:310px;text-align:center;
+  font-family:var(--font-body);font-weight:400;
+  font-size:14px;line-height:1.75;
+  color:rgba(246,221,164,.88);
+  text-shadow:0 0 12px rgba(255,214,150,.22);
+}
