@@ -535,3 +535,17 @@ html.locked .deck{visibility:hidden}
 /* الباسورد شاشته لوحدها: نخفي الصفحات وراها */
 html.locked .deck{visibility:hidden}
 html.locked .hud{visibility:hidden}
+
+/* ---------- زر التقدم الواضح ---------- */
+.nav{
+  position:fixed;z-index:22;left:0;right:0;
+  bottom:calc(16px + env(safe-area-inset-bottom));
+  display:flex;justify-content:center;pointer-events:none;
+}
+.nav-next{
+  pointer-events:auto;min-width:168px;padding:12px 30px;
+  font-size:15px;letter-spacing:.04em;
+  box-shadow:0 8px 22px rgba(0,0,0,.4), 0 0 16px rgba(255,214,150,.22);
+}
+.nav-next:active{transform:scale(.97)}
+.nav-next[disabled]{opacity:0;pointer-events:none}

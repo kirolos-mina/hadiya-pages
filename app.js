@@ -217,11 +217,18 @@
     var openBtn = $("openBtn");
     if (!env) return;
 
+    function letterIndex() {
+      var all = pages();
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].id === "page2") return i;
+      }
+      return Math.min(current + 1, all.length - 1);
+    }
+
     function open() {
       if (env.classList.contains("open")) return;
       env.classList.add("open");
-      playMusic();
-      window.setTimeout(function () { goTo(1); }, 780);
+      window.setTimeout(function () { goTo(letterIndex()); }, 900);
     }
 
     if (seal) seal.addEventListener("click", function (e) { e.stopPropagation(); open(); });
