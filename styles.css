@@ -783,3 +783,13 @@ html.locked .hud{visibility:hidden}
   .tick-unit{min-width:76px;padding:10px 8px 9px}
   .tick-num{font-size:26px}
 }
+
+/* ---------- شاشات قصيرة: الرسالة تبان كاملة من غير تمرير ---------- */
+@media (max-height:820px){
+  .letter-block{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
+  .parchment{padding-top:16px;padding-bottom:16px}
+  .letter-title{margin:8px 0 6px;font-size:25px}
+  .letter-body{font-size:13.4px;line-height:1.6}
+  .letter-body p{margin:0 0 4px}
+  .letter-body p:last-child{margin-top:7px}
+}
