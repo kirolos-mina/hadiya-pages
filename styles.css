@@ -541,10 +541,10 @@ html.locked .deck{visibility:hidden}
   color:rgba(230,199,147,.72);
 }
 .lock-dot{
-  display:block;width:4px;height:4px;border-radius:50%;
-  background:rgba(230,199,147,.5);
-  box-shadow:0 0 8px rgba(255,214,150,.45);
-  margin:2px 0 1px;
+  display:block;width:5px;height:5px;border-radius:50%;
+  background:rgba(244,218,168,.8);
+  box-shadow:0 0 10px rgba(255,214,150,.6);
+  margin:4px 0 3px;
 }
 .lock-date{
   margin:0;font-family:var(--font-body);font-weight:300;
