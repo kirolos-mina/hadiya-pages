@@ -14,7 +14,6 @@
   "letterBodyAlt": "سنة جديدة بتبدأ، وبجد عايز أقولك إني مبسوط إننا سوا وبوجودك دايماً، ونفضل نعيش مع بعض تفاصيل كتير حلوة ونعمل ذكريات أحلى من كل اللي فات ❤️\nيمكن مش عارف السنة دي مخبيالنا إيه، بس عارف إني عايز أعيشها معاكي، وأكون سبب دايماً في ضحكتك، وأفضل دايماً معاكي.\nكل سنة وإنتِ أحلى حاجة حصلتلي، وكل سنة وإنتِ أقرب شخص ليا ❤️\nبحبك أوي، ويارب كل السنوات الجاية نبدأها دايماً واحنا سوا ❤️\n\nألف سلامة عليكي يا دودتي ❤",
   "filmTitle": "Moments",
   "filmNote": "Swipe to see the rest",
-  "filmButton": "Listen to our song",
   "photos": [
     {
       "src": "photos/p1.jpg",
@@ -41,19 +40,17 @@
       "caption": ""
     }
   ],
-  "songTitle": "Our song",
-  "songName": "Silent Night",
-  "songArtist": "Kevin MacLeod",
-  "songHint": "Tap the record",
   "noteTitle": "Write back",
   "noteSub": "Tell me what you think",
   "notePlaceholder": "Write anything…",
   "noteButton": "Send",
   "noteEmptyHint": "Write something first",
+  "songVideoId": "mklHocHtsT8",
+  "songPlay": "Play the song",
+  "songPause": "Pause the song",
   "noteEndpoint": "https://formsubmit.co/ajax/cb229a550a3c219cfb5852b3ea506148",
   "noteSuccess": "وصلتني 🤍",
   "noteFail": "مش عارف أبعت دلوقتي — جرّبي تاني",
-  "music": "music-christmas.mp3",
   "mapLine": "مش معاكي خريطة؟ لأني كل شوية بتوه في عينيكي.",
   "againLabel": "Start over",
   "credit": "♪ Silent Night · Kevin MacLeod\nincompetech.com · CC BY 3.0",

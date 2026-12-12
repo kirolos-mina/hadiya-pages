@@ -522,3 +522,12 @@ html.locked .deck{visibility:hidden}
   .dodo-rule{width:min(190px,58vw)}
   .page-name.active .dodo,.page-name.active .dodo-rule{animation:none}
 }
+
+/* ---------- مشغل الأغنية (مخفي) ---------- */
+.yt-host{position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+.round.nudge{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{
+  0%,100%{box-shadow:0 0 0 0 rgba(246,221,164,.0)}
+  50%{box-shadow:0 0 0 8px rgba(246,221,164,.18)}
+}
+@media (prefers-reduced-motion: reduce){.round.nudge{animation:none}}

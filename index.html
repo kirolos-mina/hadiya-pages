@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Cairo:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
 
@@ -87,19 +87,7 @@
       <div class="film-holes bottom" aria-hidden="true"></div>
     </div>
     <p class="page-note" id="filmNote" lang="en">Swipe to see the rest</p>
-    <button class="pill" id="songBtn" type="button" lang="en">Listen to our song</button>
-  </section>
-
-  <!-- ============ 4. الأغنية ============ -->
-  <section class="page page-song" id="page4">
-    <h2 class="page-title" id="songTitle" lang="en">Our song</h2>
-    <button class="disc" id="disc" type="button" aria-label="Play the song" aria-pressed="false">
-      <span class="grooves" aria-hidden="true"></span>
-      <span class="disc-label" aria-hidden="true"><i>♪</i></span>
-    </button>
-    <p class="song-name" id="songName">Silent Night</p>
-    <p class="song-artist" id="songArtist">Kevin MacLeod</p>
-    <p class="page-note" id="songHint" lang="en">Tap the record</p>
+    <button class="pill" id="songToggle" type="button" lang="en">Play the song</button>
   </section>
 
   <!-- ============ 5. خانة الكومنت ============ -->
@@ -162,8 +150,8 @@
   <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 </button>
 
-<audio id="bgm" loop preload="auto" playsinline></audio>
-
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
+<div class="yt-host" id="ytHost" aria-hidden="true"><div id="ytPlayer"></div></div>
+<script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>

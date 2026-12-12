@@ -19,10 +19,9 @@
     filmNote: "Swipe to see the rest",
     filmButton: "Listen to our song",
     photos: [],
-    songTitle: "Our song",
-    songName: "Silent Night",
-    songArtist: "Kevin MacLeod",
-    songHint: "Tap the record",
+    songVideoId: "mklHocHtsT8",
+    songPlay: "Play the song",
+    songPause: "Pause the song",
     music: "music-christmas.mp3",
     mapLine: "مش معاكي خريطة؟ لأني كل شوية بتوه في عينيكي.",
     noteTitle: "Write back",
@@ -281,6 +280,7 @@
         error.classList.remove("show");
         gate.classList.add("gone");
         root.classList.remove("locked");
+        afterUnlock();
       } else {
         error.textContent = c.gateError || DEFAULTS.gateError;
         error.classList.add("show");
@@ -370,8 +370,6 @@
     setText("filmTitle", c.filmTitle);
     setText("filmNote", c.filmNote);
     setText("songTitle", c.songTitle);
-    setText("songName", c.songName);
-    setText("songArtist", c.songArtist);
     setText("songHint", c.songHint);
     setText("noteTitle", c.noteTitle);
     setText("noteSub", c.noteSub);
@@ -381,8 +379,7 @@
 
     var openBtn = $("openBtn");
     if (openBtn) openBtn.textContent = c.envelopeButton || DEFAULTS.envelopeButton;
-    var songBtn = $("songBtn");
-    if (songBtn) songBtn.textContent = c.filmButton || DEFAULTS.filmButton;
+    wirePlayer(c);
     var again = $("again");
     if (again) again.textContent = c.againLabel || DEFAULTS.againLabel;
 
@@ -417,8 +414,7 @@
     loadContent().then(function (c) {
       render(c);
       wireEnvelope();
-      var songBtn = $("songBtn");
-      if (songBtn) songBtn.addEventListener("click", function () { goTo(3); });
+      // زرار الأغنية بقى تشغيل/إيقاف (اتظبط في wirePlayer)
       var again = $("again");
       if (again) again.addEventListener("click", function () { goTo(0); });
       wireGate(c);
