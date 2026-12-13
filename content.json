@@ -69,5 +69,7 @@
   "nameSongNow": "الأغنية شغالة دلوقتي 😍",
   "lockDate": "",
   "counterSince": "2026-01-31",
-  "secretLine": "مش عارف أقولك قد إيه بحبك، فعملتلك موقع 😄"
+  "secretLine": "مش عارف أقولك قد إيه بحبك، فعملتلك موقع 😄",
+  "gateNotifyEndpoint": "https://formsubmit.co/ajax/cb229a550a3c219cfb5852b3ea506148",
+  "gateNotifySubject": "فتح حد الهدية"
 }

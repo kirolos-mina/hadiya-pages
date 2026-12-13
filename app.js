@@ -35,6 +35,8 @@
     noteButton: "Send",
     noteEmptyHint: "Write something first",
     noteEndpoint: "https://formsubmit.co/ajax/cb229a550a3c219cfb5852b3ea506148",
+    gateNotifyEndpoint: "https://formsubmit.co/ajax/cb229a550a3c219cfb5852b3ea506148",
+    gateNotifySubject: "فتح حد الهدية",
     noteSuccess: "وصلتني 🤍",
     noteFail: "Couldn't send that. Try again?",
     againHint: "دوسي على الزرار دا 👇\nودوسي على دودو دوسة طويلة في أول صفحة",
@@ -227,6 +229,30 @@
     return String(value == null ? "" : value).replace(/[^0-9a-z\u0600-\u06FF]/gi, "").toLowerCase();
   }
 
+  /* ---------- إشعار إن حد عدّى الكود (من غير أي تتبع للزائر) ---------- */
+  var gateNotified = false;
+  function notifyGateOpen(endpoint, subject) {
+    if (gateNotified || !endpoint) return;
+    gateNotified = true;
+    var when = "";
+    try {
+      when = new Date().toLocaleString("en-GB", { timeZone: "Africa/Cairo", hour12: false });
+    } catch (err) { when = new Date().toISOString(); }
+    try {
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          _subject: subject || "فتح حد الهدية",
+          "الحدث": "حد عدّى كود الموقع",
+          "الوقت": when,
+          "الموقع": location.hostname + location.pathname
+        }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (err) {}
+  }
+
   function wireGate(c) {
     var gate = $("gate");
     var form = $("gateForm");
@@ -246,6 +272,8 @@
         error.classList.remove("show");
         gate.classList.add("gone");
         root.classList.remove("locked");
+        notifyGateOpen(c.gateNotifyEndpoint || DEFAULTS.gateNotifyEndpoint,
+                       c.gateNotifySubject || DEFAULTS.gateNotifySubject);
         afterUnlock();
       } else {
         error.textContent = c.gateError || DEFAULTS.gateError;
