@@ -522,7 +522,7 @@
   }
 
   /* ---------- الأغنية (يوتيوب) ---------- */
-  var ytPlayer = null, ytReady = false, ytWant = false, ytFrame = null, ytFailed = false;
+  var ytConfigured = false, ytPlayer = null, ytReady = false, ytWant = false, ytFrame = null, ytFailed = false;
   var clockTimer = null, songCardTimer = null;
   var daysSinceIso = "2026-01-31", daysTimer = null;
   var ytId = "mklHocHtsT8", ytPlayLbl = "Play the song", ytPauseLbl = "Pause the song";
@@ -704,7 +704,7 @@
   }
 
   function ytBoot() {
-    if (ytPlayer) return;
+    if (!ytConfigured || ytPlayer) return;
     if (!window.YT || !window.YT.Player) return;
     var f = ytMakeFrame();
     if (!f) return;
@@ -760,6 +760,7 @@
     });
     var alt = $("mbAlt");
     if (alt) alt.addEventListener("click", function () { ytFallback(false); });
+    ytConfigured = true;
     window.setInterval(mbTick, 500);
     window.setTimeout(ytBoot, 0);
   }
