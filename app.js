@@ -37,7 +37,6 @@
     noteEndpoint: "https://formsubmit.co/ajax/cb229a550a3c219cfb5852b3ea506148",
     gateNotifyEndpoint: "https://formsubmit.co/ajax/cb229a550a3c219cfb5852b3ea506148",
     gateNotifySubject: "فتح حد الهدية",
-    noteSending: "بيتبعت دلوقتي…",
     noteSuccess: "وصلتني 🤍",
     noteFail: "Couldn't confirm sending. Your message is still here.",
     againHint: "دوسي على الزرار دا 👇\nودوسي على دودو دوسة طويلة في أول صفحة",
@@ -49,7 +48,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var deck, dotsEl, counterEl, prevBtn, nextBtn;
   var pageCount = 0, current = 0, ticking = false, counterFormat = "{n} / {total}";
-  var noteEndpoint = "", noteSending = "", noteSuccess = "", noteFail = "";
+  var noteEndpoint = "", noteSuccess = "", noteFail = "";
 
   function setText(id, value) {
     var el = $(id);
@@ -300,17 +299,10 @@
     var status = $("noteStatus"), sending = false;
     if (!box || !form || !send) return;
 
-    function setStatus(msg, isErr, pending) {
+    function setStatus(msg, isErr) {
       if (!status) return;
       status.textContent = msg || "";
       status.classList.toggle("err", !!isErr);
-      if (pending) {
-        var detail = document.createElement("small");
-        detail.className = "note-pending";
-        detail.lang = "ar";
-        detail.textContent = noteSending;
-        status.appendChild(detail);
-      }
     }
 
     function sync() {
@@ -352,7 +344,7 @@
       sending = true;
       box.readOnly = true;
       sync();
-      setStatus(noteSuccess, false, true);
+      setStatus(noteSuccess, false);
 
       postOnce(text).then(function () {
         box.value = "";
@@ -473,7 +465,6 @@
     if (box) box.placeholder = c.notePlaceholder || DEFAULTS.notePlaceholder;
 
     noteEndpoint = c.noteEndpoint || DEFAULTS.noteEndpoint;
-    noteSending = c.noteSending && c.noteSending !== "Sending…" && c.noteSending !== "بيتبعت دلوقتي… 🤍" ? c.noteSending : DEFAULTS.noteSending;
     noteSuccess = c.noteSuccess && c.noteSuccess !== "Sent for delivery." ? c.noteSuccess : DEFAULTS.noteSuccess;
     noteFail = c.noteFail || DEFAULTS.noteFail;
     setText("noteEmptyHint", c.noteEmptyHint);
