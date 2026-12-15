@@ -37,8 +37,9 @@
     noteEndpoint: "https://formsubmit.co/ajax/cb229a550a3c219cfb5852b3ea506148",
     gateNotifyEndpoint: "https://formsubmit.co/ajax/cb229a550a3c219cfb5852b3ea506148",
     gateNotifySubject: "فتح حد الهدية",
-    noteSuccess: "وصلتني 🤍",
-    noteFail: "Couldn't send that. Try again?",
+    noteSending: "Sending…",
+    noteSuccess: "Sent for delivery.",
+    noteFail: "Couldn't confirm sending. Your message is still here.",
     againHint: "دوسي على الزرار دا 👇\nودوسي على دودو دوسة طويلة في أول صفحة",
     againLabel: "Start over",
     counterFormat: "{n} / {total}",
@@ -48,7 +49,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var deck, dotsEl, counterEl, prevBtn, nextBtn;
   var pageCount = 0, current = 0, ticking = false, counterFormat = "{n} / {total}";
-  var noteEndpoint = "", noteSuccess = "", noteFail = "";
+  var noteEndpoint = "", noteSending = "", noteSuccess = "", noteFail = "";
 
   function setText(id, value) {
     var el = $(id);
@@ -296,7 +297,7 @@
     var form = $("noteForm");
     var send = $("sendNote");
     var hint = $("noteHint");
-    var status = $("noteStatus");
+    var status = $("noteStatus"), sending = false;
     if (!box || !form || !send) return;
 
     function setStatus(msg, isErr) {
@@ -307,14 +308,15 @@
 
     function sync() {
       var empty = box.value.trim() === "";
-      send.disabled = empty;
+      send.disabled = sending || empty;
       if (hint) hint.classList.toggle("show", empty && box.value.length > 0);
     }
 
     box.addEventListener("input", function () { setStatus(""); sync(); });
 
-    /* إرسال واحد لـ FormSubmit — بيرجع promise بينجح بس لو success */
     function postOnce(text) {
+      var controller = new AbortController();
+      var timer = window.setTimeout(function () { controller.abort(); }, 45000);
       return fetch(noteEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
@@ -323,34 +325,37 @@
           _subject: "رسالة من هدية",
           _template: "table"
         }),
+        signal: controller.signal,
         keepalive: true
       }).then(function (r) {
-        return r.json().catch(function () { return {}; });
+        if (!r.ok) throw new Error("send failed");
+        return r.json();
       }).then(function (data) {
-        if (data && (data.success === "true" || data.success === true)) return true;
-        throw new Error("send failed");
-      });
+        if (!data || (data.success !== "true" && data.success !== true)) {
+          throw new Error("submission not accepted");
+        }
+      }).finally(function () { window.clearTimeout(timer); });
     }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var text = box.value.trim();
-      if (!text) { sync(); return; }
+      if (sending || !text) { sync(); return; }
 
-      /* الرد فورًا: رسالة النجاح والخانة بتتفضى قبل ما الإرسال يبدأ */
-      box.value = "";
+      sending = true;
+      box.readOnly = true;
       sync();
-      if (document.activeElement === send) send.blur();
-      setStatus(noteSuccess, false);
+      setStatus(noteSending, false);
 
-      /* الإرسال في الخلفية، ومحاولة تانية لو الأولى فشلت */
-      postOnce(text).catch(function () {
-        return postOnce(text);
+      postOnce(text).then(function () {
+        box.value = "";
+        setStatus(noteSuccess, false);
       }).catch(function () {
-        /* فشل مرتين: نرجّع كلامه ونقول له بهدوء */
-        if (box.value.trim() === "") box.value = text;
-        sync();
         setStatus(noteFail, true);
+      }).finally(function () {
+        sending = false;
+        box.readOnly = false;
+        sync();
       });
     });
 
@@ -461,7 +466,8 @@
     if (box) box.placeholder = c.notePlaceholder || DEFAULTS.notePlaceholder;
 
     noteEndpoint = c.noteEndpoint || DEFAULTS.noteEndpoint;
-    noteSuccess = c.noteSuccess || DEFAULTS.noteSuccess;
+    noteSending = c.noteSending || DEFAULTS.noteSending;
+    noteSuccess = c.noteSuccess === "وصلتني 🤍" ? DEFAULTS.noteSuccess : (c.noteSuccess || DEFAULTS.noteSuccess);
     noteFail = c.noteFail || DEFAULTS.noteFail;
     setText("noteEmptyHint", c.noteEmptyHint);
 
