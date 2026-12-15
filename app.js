@@ -37,8 +37,8 @@
     noteEndpoint: "https://formsubmit.co/ajax/cb229a550a3c219cfb5852b3ea506148",
     gateNotifyEndpoint: "https://formsubmit.co/ajax/cb229a550a3c219cfb5852b3ea506148",
     gateNotifySubject: "فتح حد الهدية",
-    noteSending: "Sending…",
-    noteSuccess: "Sent for delivery.",
+    noteSending: "بيتبعت دلوقتي… 🤍",
+    noteSuccess: "وصلتني 🤍",
     noteFail: "Couldn't confirm sending. Your message is still here.",
     againHint: "دوسي على الزرار دا 👇\nودوسي على دودو دوسة طويلة في أول صفحة",
     againLabel: "Start over",
@@ -466,8 +466,8 @@
     if (box) box.placeholder = c.notePlaceholder || DEFAULTS.notePlaceholder;
 
     noteEndpoint = c.noteEndpoint || DEFAULTS.noteEndpoint;
-    noteSending = c.noteSending || DEFAULTS.noteSending;
-    noteSuccess = c.noteSuccess === "وصلتني 🤍" ? DEFAULTS.noteSuccess : (c.noteSuccess || DEFAULTS.noteSuccess);
+    noteSending = c.noteSending && c.noteSending !== "Sending…" ? c.noteSending : DEFAULTS.noteSending;
+    noteSuccess = c.noteSuccess && c.noteSuccess !== "Sent for delivery." ? c.noteSuccess : DEFAULTS.noteSuccess;
     noteFail = c.noteFail || DEFAULTS.noteFail;
     setText("noteEmptyHint", c.noteEmptyHint);
 
