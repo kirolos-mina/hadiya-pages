@@ -5,7 +5,7 @@
   /* ---------- القيم الافتراضية لو content.json ناقص أو مش موجود ---------- */
   var DEFAULTS = {
     pageTitle: "A little gift",
-    codeWord: "31/1/2026",
+    codeWord: "Dodo melad❤",
     gateHint: "الجواب دا سر.....",
     gatePlaceholder: "Enter password",
     gateError: "إيه، إنتي مش فاكرة أول يوم كلمتك؟ 🤨",
